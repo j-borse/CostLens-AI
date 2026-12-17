@@ -32,3 +32,42 @@ without disabling Windows security.
 **Tomorrow:** Research official model pricing, define
 workload schemas, build the model catalog, and implement
 the deterministic cost calculation engine.
+
+## Day 2 - 2026-12-17
+
+**Hours worked:** 5 hours
+
+**Shipped today:** Expanded the pricing catalog to
+18 AI models, implemented workload validation,
+baseline cost calculations, task-specific quality
+filtering, model recommendations, prompt caching,
+batch processing, smart routing simulation, and
+a combined optimization engine.
+
+Added a separate hypothetical Meterline discount
+scenario and implemented the /api/calculate and
+/api/optimize endpoints.
+
+Completed manual Swagger API verification and
+successfully passed all 83 automated backend tests.
+
+**Learned:** Cost optimization requires more than
+selecting the cheapest model. Quality requirements,
+pricing conditions, caching eligibility, batch
+processing, and routing assumptions all affect
+the final recommendation.
+
+Learned to evaluate optimization strategies
+independently to prevent double-counting and to
+handle monetary precision using Decimal arithmetic.
+
+**Stuck on:** Encountered a model catalog import
+error during backend startup and a decimal
+rounding mismatch during annual savings testing.
+
+Resolved the errors and successfully completed
+the backend test suite.
+
+**Tomorrow:** Build AI-powered workload intake
+with structured output validation, manual fallback,
+API usage controls, and frontend integration.

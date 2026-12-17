@@ -50,3 +50,55 @@ prevent the tests from passing.
 - Valid LLM output validation
 - Invalid LLM output validation
 - AI intake failure handling
+
+## Day 2 - Backend Optimization Tests
+
+Date: 2026-12-17
+
+| Test Module | Passed |
+| --- | ---: |
+| test_health.py | 3 |
+| test_models.py | 5 |
+| test_cost_engine.py | 9 |
+| test_optimization_api.py | 5 |
+| test_quality.py | 7 |
+| test_recommendations.py | 5 |
+| test_discounts.py | 7 |
+| test_discount_engine.py | 11 |
+| test_routing.py | 9 |
+| test_combined_optimizer.py | 12 |
+| test_optimize_api.py | 10 |
+| Total | 83 |
+
+### Test Execution
+
+Command: python -m pytest -v
+
+Result: 83 passed, 1 warning in 1.00s
+
+Environment:
+- Windows
+- Python 3.14.6
+- pytest 9.2.0
+
+### Important Test Coverage
+
+- Baseline monthly and annual cost accuracy.
+- Multiple workload calculations.
+- Invalid model and provider handling.
+- Quality requirement enforcement.
+- Caching and batch discount eligibility.
+- Cache and batch double-counting prevention.
+- Smart routing request distribution.
+- Combined optimization strategy selection.
+- Annual savings rounding.
+- Hypothetical Meterline discount isolation.
+- API request and response validation.
+
+### Known Warning
+
+Starlette emits a deprecation warning related to
+httpx usage in TestClient.
+
+This warning does not currently prevent test execution.
+Dependency compatibility will be reviewed before release.

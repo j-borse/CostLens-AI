@@ -71,3 +71,55 @@ optimization strategies.
 ## Project Status
 
 Under active development.
+
+## Cost Optimization Engine
+
+CostLens AI evaluates multiple AI workloads and calculates
+their estimated monthly and annual costs.
+
+### Implemented Features
+
+- Catalog of 18 AI models.
+- Multi-provider pricing comparison.
+- Multi-workload cost calculation.
+- Task-specific quality filtering.
+- Model switching recommendations.
+- Prompt caching savings estimation.
+- Batch processing savings estimation.
+- Smart routing simulation.
+- Combined optimization strategy selection.
+- Prevention of overlapping discount calculations.
+- Top three optimization options per workload.
+- Hypothetical Meterline committed-spend scenario.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | /api/models | Retrieve available models |
+| GET | /api/models/{model_id} | Retrieve model details |
+| POST | /api/calculate | Calculate baseline costs |
+| POST | /api/optimize | Generate optimization recommendations |
+
+### Example Optimization
+
+Using the current catalog and a sample classification workload:
+
+- Baseline monthly cost: $900.00
+- Estimated optimized monthly cost: $35.17
+- Estimated monthly savings: $864.83
+- Estimated annual savings: $10,377.94
+- Estimated cost reduction: 96.09%
+
+These results are illustrative estimates based on catalog
+pricing, workload assumptions, and heuristic quality tiers.
+
+### Current Limitations
+
+- Model recommendations require real workload validation.
+- Smart routing uses an assumed 30% eligible request share.
+- Caching estimates assume a 70% cache-hit rate.
+- Provider pricing and discount conditions require ongoing review.
+- Some provider discounts are excluded due to insufficient evidence.
+- DeepSeek-developed models include a third-party hosted model.
+- Meterline is a hypothetical scenario, not a commercial offering.

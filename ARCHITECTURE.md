@@ -66,3 +66,55 @@ performed using deterministic programming logic.
 - Lead capture
 - Public report sharing
 - API abuse protection
+
+## Deterministic Optimization Engine
+
+The backend separates cost calculations from model
+recommendations and pricing data.
+
+### Optimization Pipeline
+
+1. Validate workload input.
+2. Resolve model pricing from the model catalog.
+3. Calculate baseline monthly and annual costs.
+4. Identify alternatives using task-specific quality tiers.
+5. Evaluate model switching.
+6. Evaluate eligible caching and batch discounts.
+7. Evaluate smart routing strategies.
+8. Compare independent optimization strategies.
+9. Select the lowest estimated eligible cost.
+10. Generate recommendations and savings breakdowns.
+
+### Core Modules
+
+| Module | Responsibility |
+| --- | --- |
+| calculator.py | Baseline cost calculation |
+| quality.py | Task-specific quality evaluation |
+| optimizer.py | Alternative model selection |
+| discounts.py | Cache and batch savings calculation |
+| routing.py | Smart routing simulation |
+| combined_optimizer.py | Compare optimization strategies |
+
+### Financial Calculation Policy
+
+Decimal arithmetic is used for monetary calculations.
+Intermediate values retain precision where needed.
+Annual monetary results in the combined optimizer are
+rounded to two decimal places.
+
+Cache and batch savings are calculated on separate
+request groups to prevent overlapping discounts.
+
+Model switching and smart routing are evaluated as
+independent strategies.
+
+The hypothetical Meterline discount is calculated
+separately and excluded from achievable provider savings.
+
+### Recommendation Policy
+
+Model quality tiers are heuristic eligibility estimates,
+not measured accuracy guarantees.
+
+Real workload testing is required before migration.

@@ -1,0 +1,151 @@
+{
+  "currency": "USD",
+  "pricing_unit": 1000000,
+  "last_updated": "2026-12-17",
+  "models": [
+    {
+      "id": "openai-gpt-6.3-astra",
+      "provider": "OpenAI",
+      "name": "GPT-6.3 Astra",
+      "category": "flagship",
+      "input_price": "8.00",
+      "output_price": "40.00"
+    },
+    {
+      "id": "openai-gpt-6.2-sol",
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Sol",
+      "category": "mid",
+      "input_price": "2.00",
+      "output_price": "10.00"
+    },
+    {
+      "id": "openai-gpt-6-luna",
+      "provider": "OpenAI",
+      "name": "GPT-6 Luna",
+      "category": "small",
+      "input_price": "0.10",
+      "output_price": "0.50"
+    },
+    {
+      "id": "anthropic-claude-fable-5.2",
+      "provider": "Anthropic",
+      "name": "Claude Fable 5.2",
+      "category": "flagship",
+      "input_price": "8.00",
+      "output_price": "40.00"
+    },
+    {
+      "id": "anthropic-claude-sonnet-5.5",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.5",
+      "category": "mid",
+      "input_price": "2.00",
+      "output_price": "10.00"
+    },
+    {
+      "id": "anthropic-claude-haiku-5.5",
+      "provider": "Anthropic",
+      "name": "Claude Haiku 5.5",
+      "category": "small",
+      "input_price": "0.10",
+      "output_price": "0.50"
+    },
+    {
+      "id": "google-gemini-4-carbon",
+      "provider": "Google",
+      "name": "Gemini 4 Carbon",
+      "category": "flagship",
+      "input_price": "4.00",
+      "output_price": "20.00"
+    },
+    {
+      "id": "google-gemini-4-neon",
+      "provider": "Google",
+      "name": "Gemini 4 Neon",
+      "category": "mid",
+      "input_price": "3.00",
+      "output_price": "15.00"
+    },
+    {
+      "id": "google-gemini-3.5-flash-lite",
+      "provider": "Google",
+      "name": "Gemini 3.5 Flash-Lite",
+      "category": "small",
+      "input_price": "0.30",
+      "output_price": "2.50"
+    },
+    {
+      "id": "mistral-large-4",
+      "provider": "Mistral",
+      "name": "Mistral Large 4",
+      "category": "flagship",
+      "input_price": "0.70",
+      "output_price": "2.10"
+    },
+    {
+      "id": "mistral-small-4",
+      "provider": "Mistral",
+      "name": "Mistral Small 4",
+      "category": "mid",
+      "input_price": "0.15",
+      "output_price": "0.60"
+    },
+    {
+      "id": "mistral-ministral-3-3b",
+      "provider": "Mistral",
+      "name": "Ministral 3 3B",
+      "category": "small",
+      "input_price": "0.10",
+      "output_price": "0.10"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "name": "DeepSeek V4 Pro",
+      "category": "flagship",
+      "input_price": "1.32",
+      "output_price": "3.96"
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "provider": "DeepSeek",
+      "name": "DeepSeek V4.1 Flash",
+      "category": "efficient",
+      "input_price": "0.30",
+      "output_price": "1.20"
+    },
+    {
+      "id": "together-qwen4-max",
+      "provider": "Together AI",
+      "name": "Qwen4 Max",
+      "category": "flagship",
+      "input_price": "1.50",
+      "output_price": "4.50"
+    },
+    {
+      "id": "together-qwen3.7-plus",
+      "provider": "Together AI",
+      "name": "Qwen3.7 Plus",
+      "category": "mid",
+      "input_price": "0.32",
+      "output_price": "1.28"
+    },
+    {
+      "id": "together-qwen3.5-9b",
+      "provider": "Together AI",
+      "name": "Qwen3.5 9B",
+      "category": "small",
+      "input_price": "0.17",
+      "output_price": "0.25"
+    },
+    {
+      "id": "deepinfra-deepseek-v3.2",
+      "provider": "DeepInfra",
+      "name": "DeepSeek V3.2",
+      "category": "mid",
+      "input_price": "0.26",
+      "output_price": "0.38"
+    }
+  ]
+}

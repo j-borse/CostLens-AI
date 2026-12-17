@@ -1,0 +1,112 @@
+{
+  "currency": "USD",
+  "pricing_unit": 1000000,
+  "pricing_status": "provisional",
+  "allow_cache_batch_stacking": false,
+  "meterline": {
+    "discount_percentage": "20",
+    "hypothetical": true
+  },
+  "models": {
+    "openai-gpt-6.3-astra": {
+      "verified": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "cache": {"supported": true, "read_price": "0.40", "write_price": "10.00", "minimum_prefix_tokens": 1024},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "openai-gpt-6.2-sol": {
+      "verified": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "cache": {"supported": true, "read_price": "0.10", "write_price": "2.50", "minimum_prefix_tokens": 1024},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "openai-gpt-6-luna": {
+      "verified": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "cache": {"supported": true, "read_price": "0.01", "write_price": "0.125", "minimum_prefix_tokens": 1024},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "anthropic-claude-fable-5.2": {
+      "verified": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "cache": {"supported": true, "read_price": "0.20", "write_price": "10.00", "minimum_prefix_tokens": 512},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "anthropic-claude-sonnet-5.5": {
+      "verified": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "cache": {"supported": true, "read_price": "0.10", "write_price": "2.50", "minimum_prefix_tokens": 512},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "anthropic-claude-haiku-5.5": {
+      "verified": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "cache": {"supported": true, "read_price": "0.01", "write_price": "0.125", "minimum_prefix_tokens": 512},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "google-gemini-4-carbon": {
+      "verified": true,
+      "source": "https://aistudio.google.com/docs/pricing",
+      "cache": {"supported": true, "read_price": "0.20", "write_price": "4.00", "minimum_prefix_tokens": 4096},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "google-gemini-4-neon": {
+      "verified": true,
+      "source": "https://aistudio.google.com/docs/pricing",
+      "cache": {"supported": true, "read_price": "0.15", "write_price": "3.00", "minimum_prefix_tokens": 4096},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "google-gemini-3.5-flash-lite": {
+      "verified": true,
+      "source": "https://aistudio.google.com/docs/pricing",
+      "cache": {"supported": false, "storage_price_per_hour": "1.00"},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "mistral-large-4": {
+      "verified": true,
+      "source": "https://docs.mistral.ai/inference/pricing",
+      "cache": {"supported": true, "read_price": "0.07", "write_price": "0.70", "minimum_prefix_tokens": 64},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "mistral-small-4": {
+      "verified": true,
+      "source": "https://docs.mistral.ai/resources/faq",
+      "cache": {"supported": false},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "mistral-ministral-3-3b": {
+      "verified": true,
+      "source": "https://docs.mistral.ai/resources/faq",
+      "cache": {"supported": false},
+      "batch": {"supported": true, "discount_percentage": "50"}
+    },
+    "deepseek-v4-pro": {
+      "verified": true,
+      "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "cache": {"supported": true, "read_price": "0.044", "write_price": "1.32", "minimum_prefix_tokens": 4096},
+      "batch": {"supported": false}
+    },
+    "deepseek-v4.1-flash": {
+      "verified": true,
+      "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "cache": {"supported": true, "read_price": "0.006", "write_price": "0.30", "minimum_prefix_tokens": 4096},
+      "batch": {"supported": false}
+    },
+    "deepinfra-deepseek-v3.2": {
+      "verified": false,
+      "source": "https://deepinfra.com/deepseek-ai/DeepSeek-V3.2"
+    },
+    "together-qwen4-max": {
+      "verified": false,
+      "source": "https://www.together.ai/pricing"
+    },
+    "together-qwen3.7-plus": {
+      "verified": false,
+      "source": "https://www.together.ai/pricing"
+    },
+    "together-qwen3.5-9b": {
+      "verified": false,
+      "source": "https://www.together.ai/pricing"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task_order": [
+    "chat",
+    "classification_extraction",
+    "summarization",
+    "code_generation",
+    "rag_qa",
+    "agentic_multi_step"
+  ],
+  "tiers": {
+    "openai-gpt-6.3-astra": [3, 3, 3, 3, 3, 3],
+    "openai-gpt-6.2-sol": [2, 2, 2, 2, 2, 2],
+    "openai-gpt-6-luna": [1, 2, 1, 1, 1, 0],
+
+    "anthropic-claude-fable-5.2": [3, 3, 3, 3, 3, 3],
+    "anthropic-claude-sonnet-5.5": [2, 2, 2, 2, 2, 2],
+    "anthropic-claude-haiku-5.5": [1, 2, 1, 0, 1, 0],
+
+    "google-gemini-4-carbon": [3, 3, 3, 3, 3, 3],
+    "google-gemini-4-neon": [2, 2, 2, 2, 2, 2],
+    "google-gemini-3.5-flash-lite": [1, 2, 1, 0, 1, 0],
+
+    "mistral-large-4": [2, 2, 2, 3, 2, 2],
+    "mistral-small-4": [2, 2, 2, 2, 2, 1],
+    "mistral-ministral-3-3b": [1, 1, 1, 0, 0, 0],
+
+    "deepseek-v4-pro": [2, 2, 2, 3, 2, 3],
+    "deepseek-v4.1-flash": [2, 2, 2, 2, 2, 2],
+    "deepinfra-deepseek-v3.2": [2, 2, 2, 2, 2, 2],
+
+    "together-qwen4-max": [3, 2, 2, 3, 2, 3],
+    "together-qwen3.7-plus": [2, 2, 2, 2, 2, 2],
+    "together-qwen3.5-9b": [1, 1, 1, 1, 1, 0]
+  }
+}

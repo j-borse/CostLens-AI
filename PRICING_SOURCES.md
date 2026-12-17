@@ -1,0 +1,320 @@
+# CostLens AI - Pricing Sources
+
+Last verified: 2026-12-17
+Currency: USD
+Billing unit: 1,000,000 tokens
+
+## Catalog Overview
+
+- Total model entries: 18
+- Total billing providers: 7
+- Pricing type: Standard paid text inference
+
+The catalog includes OpenAI, Anthropic, Google,
+Mistral, DeepSeek, Together AI and DeepInfra.
+
+DeepSeek V3.2 is hosted by DeepInfra and is recorded
+under its actual billing provider.
+
+## 1. OpenAI
+
+| Model | Input | Output | Cache read | 30m cache write | 12h cache write | Batch input | Batch output |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GPT-6.3 Astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 | $4.00 | $20.00 |
+| GPT-6.2 Sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $1.00 | $5.00 |
+| GPT-6 Luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 | $0.05 | $0.25 |
+
+Official sources:
+
+- https://developers.openai.com/api/docs/pricing
+- https://developers.openai.com/api/docs/guides/prompt-caching
+
+Checked: 2026-12-17
+
+Conditions:
+
+- Standard short-context pricing is used.
+- The minimum cacheable prefix is 1,024 tokens.
+- A 30-minute cache write costs 1.25 times the
+  standard input rate.
+- A 12-hour cache write costs 2.5 times the
+  standard input rate.
+- Batch rates are 50% below standard token rates.
+- Cache hits depend on matching prefixes and
+  cache retention.
+- Cache-write costs must be included when calculating
+  potential savings.
+
+
+## 2. Anthropic
+
+| Model | Input | Output | Cache read | 5m cache write | 1h cache write | Batch input | Batch output |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Claude Fable 5.2 | $8.00 | $40.00 | $0.20 | $10.00 | $16.00 | $4.00 | $20.00 |
+| Claude Sonnet 5.5 | $2.00 | $10.00 | $0.10 | $2.50 | $4.00 | $1.00 | $5.00 |
+| Claude Haiku 5.5 | $0.10 | $0.50 | $0.01 | $0.125 | $0.20 | $0.05 | $0.25 |
+
+Official sources:
+
+- https://platform.claude.com/docs/en/about-claude/pricing
+- https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- https://platform.claude.com/docs/en/build-with-claude/batch-processing
+
+Checked: 2026-12-17
+
+Conditions:
+
+- The listed models require a minimum cacheable
+  prefix of 512 tokens.
+- Five-minute cache writes cost 1.25 times the
+  standard input rate.
+- One-hour cache writes cost twice the input rate.
+- Cache-read prices differ between models.
+- Batch processing provides a 50% token discount.
+- Claude Haiku 5.5 rates in this catalog apply to
+  prompts of up to 100,000 input tokens.
+
+
+## 3. Google Gemini
+
+| Model | Input | Output | Cache read | Batch input | Batch output |
+|---|---:|---:|---:|---:|---:|
+| Gemini 4 Carbon | $4.00 | $20.00 | $0.20 | $2.00 | $10.00 |
+| Gemini 4 Neon | $3.00 | $15.00 | $0.15 | $1.50 | $7.50 |
+| Gemini 3.5 Flash-Lite | $0.30 | $2.50 | $0.03 | $0.15 | $1.25 |
+
+Official sources:
+
+- https://aistudio.google.com/docs/pricing
+- https://aistudio.google.com/docs/caching
+
+Checked: 2026-12-17
+
+Conditions:
+
+- Gemini 4 Carbon and Neon support implicit caching
+  with a minimum prefix of 4,096 tokens.
+- Their documented current implicit caching discount
+  is 95% on eligible cached input tokens.
+- Cache retention and cache hits are not guaranteed.
+- Gemini 3.5 Flash-Lite lists explicit cache storage
+  at $1.00 per million cached tokens per hour.
+- Flash-Lite cache savings must include applicable
+  storage costs. Automatic cache recommendations
+  remain disabled until eligibility and storage
+  assumptions are fully implemented.
+- Batch pricing is 50% below standard token pricing
+  for the listed models.
+- Billable output includes thinking tokens.
+- Future announced pricing changes are not applied
+  before their effective dates.
+
+
+## 4. Mistral AI
+
+| Model | Input | Output | Cache read | Batch input | Batch output |
+|---|---:|---:|---:|---:|---:|
+| Mistral Large 4 | $0.70 | $2.10 | $0.07 | $0.35 | $1.05 |
+| Mistral Small 4 | $0.15 | $0.60 | Unconfirmed | $0.075 | $0.30 |
+| Ministral 3 3B | $0.10 | $0.10 | Unconfirmed | $0.05 | $0.05 |
+
+Official sources:
+
+- https://docs.mistral.ai/inference/pricing
+- https://docs.mistral.ai/resources/faq
+- https://docs.mistral.ai/inference/batch-processing
+- https://docs.mistral.ai/inference/conversations/advanced/prompt-caching
+
+Checked: 2026-12-17
+
+Conditions:
+
+- Mistral documents a 50% batch discount for its models.
+- Cached input pricing for Mistral Large 4 is available.
+- Retrieved official pricing snapshots were inconsistent
+  about cached input pricing for Mistral Small 4 and
+  Ministral 3 3B.
+- Automatic caching savings for these two models are
+  therefore disabled until their eligibility and rates
+  are confirmed.
+- No batch and cache discounts are combined unless the
+  applicable pricing conditions are verified.
+
+
+## 5. DeepSeek
+
+### Peak pricing used by CostLens AI
+
+| Model | Input cache miss | Output | Input cache hit |
+|---|---:|---:|---:|
+| DeepSeek V4 Pro | $1.32 | $3.96 | $0.044 |
+| DeepSeek V4.1 Flash | $0.30 | $1.20 | $0.006 |
+
+### Published off-peak pricing
+
+| Model | Input cache miss | Output | Input cache hit |
+|---|---:|---:|---:|
+| DeepSeek V4 Pro | $0.66 | $1.98 | $0.022 |
+| DeepSeek V4.1 Flash | $0.15 | $0.60 | $0.003 |
+
+Official sources:
+
+- https://api-docs.deepseek.com/quick_start/pricing/
+- https://api-docs.deepseek.com/guides/kv_cache/
+
+Checked: 2026-12-17
+
+Conditions:
+
+- Peak pricing is used as the conservative baseline.
+- Off-peak rates are 50% below peak rates.
+- Eligible off-peak usage depends on the provider's
+  scheduling and holiday rules.
+- Context caching is enabled by default.
+- Cache hits depend on reusable prompt prefixes.
+- Off-peak pricing is not treated as a batch discount.
+- No separate batch discount is applied without
+  verified availability and pricing.
+
+
+## 6. Together AI
+
+| Model | Input | Output | Cache read | Batch discount |
+|---|---:|---:|---:|---:|
+| Qwen4 Max | $1.50 | $4.50 | $0.075 | Not applied |
+| Qwen3.7 Plus | $0.32 | $1.28 | Unconfirmed | Not applied |
+| Qwen3.5 9B | $0.17 | $0.25 | Unconfirmed | Not applied |
+
+Official sources:
+
+- https://www.together.ai/pricing
+- https://www.together.ai/blog/qwen4-max
+- https://www.together.ai/models/qwen37-plus
+- https://www.together.ai/models/qwen3-5-9b
+- https://docs.together.ai/docs/inference/batch/overview
+
+Checked: 2026-12-17
+
+Conditions:
+
+- Published Qwen4 Max list pricing is used instead
+  of promotional or inconsistent model-page rates.
+- Cache savings require confirmed cache eligibility.
+- Batch processing does not automatically guarantee
+  a discount.
+- The current documented discounted batch model list
+  does not include these three Qwen models.
+- No batch savings are applied to these models.
+- Unverified cache prices are not estimated.
+
+
+## 7. DeepInfra
+
+| Model | Input | Output | Cache read |
+|---|---:|---:|---:|
+| DeepSeek V3.2 | $0.26 | $0.38 | $0.13 |
+
+### Flex pricing
+
+| Model | Flex input | Flex output | Flex cached input |
+|---|---:|---:|---:|
+| DeepSeek V3.2 | $0.208 | $0.304 | $0.104 |
+
+Official sources:
+
+- https://deepinfra.com/deepseek-ai/DeepSeek-V3.2
+- https://deepinfra.com/pricing
+
+Checked: 2026-12-17
+
+Conditions:
+
+- Standard serverless pricing is used for the baseline.
+- Flex pricing is 20% below standard pricing.
+- Flex requests can experience delays or failures
+  during high demand.
+- Flex pricing is documented separately and is not
+  automatically treated as guaranteed 24-hour
+  batch processing.
+- Cache savings require verified eligibility.
+
+
+## Meterline Committed Capacity
+
+Assumed discount: 20%
+
+Source: Credex Web Development Intern Assignment,
+Round 1, LLM Cost Optimizer, page 3.
+
+Meterline is a fictional company used in the
+assignment.
+
+The 20% discount is an assignment assumption,
+not a verified commercial offer.
+
+Committed-capacity savings are reported as a separate
+hypothetical scenario and are not guaranteed.
+
+
+## Calculation Assumptions
+
+- All token prices are in USD per one million tokens.
+- Standard paid text inference is the baseline.
+- Reasoning tokens should be included in billable
+  output token estimates where applicable.
+- Taxes, currency conversion, tool-use charges,
+  dedicated capacity and network fees are excluded.
+- Alternative model costs initially assume the same
+  input and output token counts.
+- Repeated prompt percentage is not the same as
+  cache-hit percentage.
+- Cache-write and storage charges must be included
+  whenever applicable.
+
+
+## Double-Counting Prevention
+
+1. Calculate current model expenditure.
+2. Evaluate model switching and routing alternatives.
+3. Recalculate costs for the selected configuration.
+4. Apply verified batch discounts to eligible traffic.
+5. Apply cache savings only to eligible requests.
+6. Calculate the fictional committed-capacity scenario
+   separately.
+
+Until combined pricing has been verified, cache and
+batch discounts are applied to separate traffic
+segments rather than stacked on the same tokens.
+
+Each saving is calculated as the difference between
+the cost before and after applying that optimization.
+
+
+## Catalog Limitations
+
+The current catalog contains 18 model entries across
+seven billing providers.
+
+Five providers have three catalog entries each.
+DeepSeek's direct API currently lists two distinct
+models, while an additional DeepSeek model is hosted
+by DeepInfra.
+
+This covers three distinct DeepSeek-developed models
+but does not claim that DeepSeek directly provides
+three current API models.
+
+The distinction between model developer and billing
+provider is preserved.
+
+Retired aliases are not counted as separate models.
+
+Where cache eligibility, discount rates or service
+conditions cannot be verified, the relevant savings
+are not automatically applied.
+
+Current prices may change after the verification date.
+
+This file documents the pricing research. Discount
+algorithms must be implemented and tested separately
+before their savings estimates are exposed to users.

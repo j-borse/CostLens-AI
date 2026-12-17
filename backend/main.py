@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.api.models import router as models_router
+from app.api.optimization import router as optimization_router
 
 
 app = FastAPI(
@@ -17,6 +19,8 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+app.include_router(models_router)
+app.include_router(optimization_router)
 
 @app.get("/")
 def home():
