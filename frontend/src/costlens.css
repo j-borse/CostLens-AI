@@ -1,0 +1,452 @@
+.cl {
+  font:
+    15px/1.55 Inter,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  color: #142e28;
+  background: #f6f8f6;
+  min-height: 100vh;
+  --green: #007651;
+  --line: #dce5df;
+  --muted: #526b63;
+}
+.cl header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.cl nav,
+.cl .row,
+.cl .option,
+.cl .bar span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.cl nav {
+  max-width: 1180px;
+  padding: 0 32px;
+  height: 74px;
+  margin: auto;
+}
+.cl .logo,
+.cl button,
+.cl .tabs,
+.cl .tabs strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cl .logo {
+  font-weight: 750;
+  letter-spacing: -1px;
+  font-size: 22px;
+  gap: 5px;
+}
+.cl .logo b,
+.cl h1 span {
+  color: var(--green);
+}
+.cl .logo span {
+  background: #073e32;
+  color: #a4f2bf;
+  padding: 6px;
+  border-radius: 10px;
+  margin-right: 5px;
+}
+.cl button {
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  color: #34534a;
+  justify-content: center;
+}
+.cl button:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+.cl button:disabled {
+  cursor: default;
+  opacity: 0.63;
+  text-decoration: none;
+}
+.cl main {
+  max-width: 974px;
+  margin: auto;
+  padding: 38px 28px 72px;
+}
+.cl .hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 34px;
+  position: relative;
+}
+.cl h1 {
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.058em;
+}
+.cl .title {
+  font-size: clamp(34px, 4vw, 50px);
+  margin: 16px 0 24px;
+}
+.cl p {
+  color: var(--muted);
+  margin: 14px 0;
+}
+.cl .hero p {
+  font-size: 18px;
+  margin: 18px 0 0;
+  line-height: 1.5;
+}
+.cl .art {
+  position: relative;
+  width: 38%;
+  height: 230px;
+  isolation: isolate;
+}
+.cl .art:before {
+  content: '';
+  position: absolute;
+  inset: -22px -10px;
+  background: radial-gradient(#98b4a5 1px, transparent 1.2px) 0 0/14px 14px;
+  mask-image: radial-gradient(ellipse, #000 22%, transparent 74%);
+  z-index: -1;
+}
+.cl .art div {
+  position: absolute;
+  width: 21%;
+  height: 28%;
+  left: 6%;
+  bottom: 15%;
+  --tone: #9de6ba;
+  background: linear-gradient(
+    125deg,
+    var(--tone),
+    color-mix(in srgb, var(--tone) 82%, white)
+  );
+  transform: skewY(17deg);
+  box-shadow: -8px 15px 18px #2558420e;
+  border-radius: 3px;
+}
+.cl .art div:after,
+.cl .art i {
+  position: absolute;
+  content: '';
+  background: var(--tone);
+  border-radius: 2px;
+}
+.cl .art div:after {
+  inset: 0 -42% 0 100%;
+  transform-origin: left;
+  transform: skewY(-42deg);
+  filter: brightness(0.83);
+}
+.cl .art i {
+  bottom: 100%;
+  width: 100%;
+  height: 28px;
+  transform: skewX(-48deg);
+  transform-origin: bottom;
+  filter: brightness(1.12);
+}
+.cl .art div:nth-child(2) {
+  left: 25%;
+  height: 40%;
+  bottom: 13%;
+  --tone: #5cc993;
+}
+.cl .art div:nth-child(3) {
+  left: 44%;
+  height: 57%;
+  bottom: 11%;
+  --tone: #14976a;
+}
+.cl .art div:nth-child(4) {
+  left: 63%;
+  height: 73%;
+  bottom: 9%;
+  --tone: #095945;
+}
+.cl .sheet,
+.cl .summary,
+.cl dialog {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px 32px;
+  margin: 18px 0;
+  box-shadow:
+    0 6px 20px #112d2106,
+    0 2px 5px #112d2105;
+}
+.cl .entry {
+  padding-top: 0;
+}
+.cl .tabs {
+  border-bottom: 1px solid var(--line);
+  gap: 28px;
+  margin-bottom: 22px;
+}
+.cl .tabs strong {
+  color: var(--green);
+  height: 62px;
+  border-bottom: 3px solid;
+  font-size: 14px;
+}
+.cl label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+}
+.cl .entry label {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+.cl textarea,
+.cl input,
+.cl select {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #cddbd3;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #173029;
+}
+.cl textarea {
+  background: #fbfcfb;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 125px;
+  padding: 16px 18px;
+  resize: vertical;
+  margin: 12px 0 4px;
+}
+.cl textarea::placeholder {
+  color: #687e75;
+}
+.cl :focus-visible {
+  outline: 3px solid #19a16c;
+  outline-offset: 2px;
+}
+.cl small {
+  color: var(--muted);
+  font-size: 13px;
+  display: block;
+}
+.cl .example {
+  color: var(--green);
+}
+.cl .action {
+  border-top: 1px solid var(--line);
+  margin-top: 13px;
+  padding-top: 20px;
+}
+.cl .primary {
+  background: #006947;
+  border-radius: 11px;
+  padding: 14px 22px;
+  color: white;
+  white-space: nowrap;
+  gap: 12px;
+  font-size: 15px;
+}
+.cl .primary:hover {
+  background: #07563f;
+  color: #fff;
+  text-decoration: none;
+}
+.cl .primary:disabled {
+  opacity: 1;
+  background: #45695c;
+}
+.cl dialog {
+  margin: auto;
+  width: min(460px, 92vw);
+  color: inherit;
+}
+.cl dialog::backdrop {
+  background: #032a2277;
+}
+.cl dialog button {
+  float: right;
+}
+.cl li {
+  list-style: decimal;
+  margin: 14px 0 0 18px;
+}
+.cl h2 {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+}
+.cl h3 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 18px 0 8px;
+}
+.cl fieldset,
+.cl .fields > * {
+  min-width: 0;
+}
+.cl .fields {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.cl em {
+  background: #e5f6ec;
+  color: #006443;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 4px 6px;
+  font-weight: 600;
+  font-style: normal;
+}
+.cl .notice,
+.cl [role='alert'] {
+  color: #664819;
+  background: #fff4db;
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+.cl .summary {
+  background: #063f33;
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 26px;
+}
+.cl .summary small {
+  color: #d8f6ea;
+  font-size: 15px;
+}
+.cl .summary strong {
+  display: block;
+  font-size: 42px;
+  letter-spacing: -1.8px;
+}
+.cl .bar div {
+  background: #ffffff24;
+  margin-top: 5px;
+  border-radius: 8px;
+}
+.cl .bar i {
+  height: 10px;
+  border-radius: 8px;
+  background: #c7d8d2;
+  display: block;
+}
+.cl .bar + .bar {
+  margin-top: 16px;
+}
+.cl .bar + .bar i {
+  background: #7ee9a8;
+}
+.cl .option {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cl .option > div:last-child {
+  text-align: right;
+}
+.cl .breakdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.cl .breakdown div {
+  background: #f3f7f4;
+  padding: 12px;
+  border-radius: 10px;
+}
+.cl .breakdown b {
+  display: block;
+  color: var(--green);
+}
+.cl .result,
+.cl .summary {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .cl main {
+    padding: 20px 16px 40px;
+  }
+  .cl nav {
+    padding: 0 16px;
+    height: 64px;
+  }
+  .cl .art,
+  .cl .wide {
+    display: none;
+  }
+  .cl .hero {
+    margin: 14px 0 25px;
+  }
+  .cl .hero p {
+    font-size: 16px;
+  }
+  .cl .sheet,
+  .cl .summary {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+  .cl .entry {
+    padding-top: 0;
+  }
+  .cl .tabs {
+    gap: 16px;
+    margin-bottom: 15px;
+  }
+  .cl .tabs strong,
+  .cl .tabs button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .cl .fields,
+  .cl .summary {
+    grid-template-columns: 1fr;
+  }
+  .cl .breakdown {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cl .action,
+  .cl fieldset > .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cl input,
+  .cl select {
+    font-size: 16px;
+  }
+  .cl textarea {
+    min-height: 168px;
+  }
+  .cl .option em {
+    display: block;
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .cl .tabs svg {
+    display: none;
+  }
+  .cl .tabs {
+    gap: 10px;
+  }
+  .cl h1 {
+    font-size: 36px;
+  }
+}

@@ -118,3 +118,47 @@ Model quality tiers are heuristic eligibility estimates,
 not measured accuracy guarantees.
 
 Real workload testing is required before migration.
+
+## AI Intake Architecture
+
+Natural-language descriptions are processed through
+the following pipeline:
+
+1. Validate the user description.
+2. Enforce endpoint rate limits.
+3. Reserve AI usage budget.
+4. Send a structured extraction request to Gemini.
+5. Parse the generated JSON.
+6. Validate extracted fields using Pydantic.
+7. Verify model identifiers against the catalog.
+8. Record estimated token usage.
+9. Return editable workload information.
+10. Require user confirmation before optimization.
+
+### Architectural Decisions
+
+The AI model is responsible for information extraction.
+Cost calculations remain deterministic and independent
+of generated AI responses.
+
+A simplified JSON schema is supplied to Gemini.
+Strict validation remains within the Python backend.
+
+### Storage and Abuse Protection
+
+SQLite is used for persistent AI usage accounting
+and per-IP request rate limiting.
+
+Database transactions prevent concurrent requests
+from independently consuming the same available budget.
+
+Requests with unknown AI usage retain their conservative
+reservation amount.
+
+### Deployment Limitations
+
+The current SQLite configuration targets single-host
+deployment with persistent storage.
+
+Distributed deployment requires shared atomic storage
+and appropriate trusted proxy configuration.

@@ -31,3 +31,9 @@ htmlcov/
 # Operating system
 .DS_Store
 Thumbs.db
+
+backend/runtime/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+backend/check_gemini.py

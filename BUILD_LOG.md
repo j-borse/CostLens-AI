@@ -71,3 +71,48 @@ the backend test suite.
 **Tomorrow:** Build AI-powered workload intake
 with structured output validation, manual fallback,
 API usage controls, and frontend integration.
+
+## Day 3 — 2026-12-18
+
+**Hours worked:** 5 hours
+
+**Shipped today:** Integrated Gemini-powered natural
+language workload extraction with structured JSON output,
+strict backend validation, editable inferred fields,
+and manual fallback support.
+
+Implemented persistent AI usage accounting with a
+$5 rolling daily application budget and endpoint-specific
+request rate limiting.
+
+Connected the React frontend to the FastAPI backend and
+implemented workload management, cost comparisons,
+recommendations, and savings breakdowns.
+
+Successfully completed 120 automated backend tests
+and manually verified single and multiple workload
+optimization scenarios.
+
+**Learned:** AI-generated structured outputs require
+independent application-level validation. Separating
+AI extraction from deterministic financial calculations
+makes results easier to verify.
+
+Learned how database transactions, budget reservations,
+and rate limiting help control API usage.
+
+**Stuck on:** The virtual environment activation script
+was empty and required regeneration. Gemini rejected
+the initial complex JSON schema with an HTTP 400 error.
+
+Resolved the extraction issue by simplifying the
+generation schema while preserving strict backend
+validation.
+
+Encountered a Rollup dependency file read error during
+frontend development and restored the working frontend
+environment.
+
+**Tomorrow:** Improve the dashboard and user experience,
+implement persistent reports, email capture, shareable
+report links, and savings-based calls to action.

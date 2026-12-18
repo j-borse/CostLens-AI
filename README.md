@@ -123,3 +123,46 @@ pricing, workload assumptions, and heuristic quality tiers.
 - Some provider discounts are excluded due to insufficient evidence.
 - DeepSeek-developed models include a third-party hosted model.
 - Meterline is a hypothetical scenario, not a commercial offering.
+
+## AI-Powered Workload Intake
+
+CostLens AI supports natural-language workload descriptions
+using the Gemini API.
+
+Users can describe their AI usage, review extracted values,
+correct missing information, and generate cost optimization
+recommendations.
+
+### Features
+
+- Structured JSON extraction using Gemini.
+- Editable AI-inferred workload fields.
+- Model catalog validation.
+- Manual workload entry and fallback.
+- Multiple workload management.
+- Interactive cost comparison dashboard.
+- Individual and combined savings breakdowns.
+
+### AI Configuration
+
+Create a backend/.env file with the following variables:
+
+GEMINI_API_KEY=your_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+AI_DAILY_BUDGET_USD=5.00
+
+Never commit API credentials to version control.
+
+### API Abuse Protection
+
+| Endpoint | Rate limit per IP |
+| --- | --- |
+| POST /api/intake | 5 requests/minute |
+| POST /api/optimize | 30 requests/minute |
+| POST /api/calculate | 60 requests/minute |
+
+AI usage is tracked using a persistent SQLite database
+with a rolling 24-hour application budget limit of $5.
+
+Manual entry remains available when AI extraction fails
+or the AI usage budget is exhausted.

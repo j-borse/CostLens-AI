@@ -2,6 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.models import router as models_router
 from app.api.optimization import router as optimization_router
+from app.api.intake import router as intake_router
+from app.core.rate_limit import rate_limit
 
 
 app = FastAPI(
@@ -9,18 +11,20 @@ app = FastAPI(
     description="LLM Cost Optimization and Decision Support API",
     version="0.1.0"
 )
-
+app.middleware("http")(rate_limit)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
     allow_credentials=False,
     allow_methods=["GET", "POST"],
-    allow_headers=["*"]
+    allow_headers=["*"],
+    expose_headers=["Retry-After"],
 )
 
 app.include_router(models_router)
 app.include_router(optimization_router)
+app.include_router(intake_router)
 
 @app.get("/")
 def home():
