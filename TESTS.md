@@ -152,3 +152,46 @@ Estimated reduction: 95.35%
 
 These values represent a simulated workload using
 the current pricing catalog and optimization assumptions.
+
+## Day 4 — Reporting and Integration Tests
+
+### Automated Test Coverage
+
+Added 10 reporting tests covering:
+
+- Model comparison and quality tiers
+- Report creation
+- Private contact data exclusion
+- Dynamic PNG preview generation
+- Invalid report tokens
+- Unique report links
+- Explicit publishing consent
+- Invalid email rejection
+- Client-supplied total rejection
+- Rate limiting and transactional email integration
+
+### Local Verification Results
+
+| Check | Result |
+|-------|--------|
+| Backend automated tests | 130 passed |
+| Python dependency check | Passed |
+| ESLint | Passed |
+| TypeScript compilation | Passed |
+| Frontend production build | Passed |
+
+### Manual Verification
+
+- Generated and retrieved shareable reports.
+- Opened reports in an incognito browser.
+- Verified dynamic 1200 x 630 preview generation.
+- Confirmed SQLite report and lead storage.
+- Verified email delivery through Resend.
+- Verified report fallback when email was disabled.
+
+### Remaining Verification
+
+- Production PostgreSQL connectivity
+- Public report access across devices
+- Mobile HTML email rendering
+- Production deployment smoke testing

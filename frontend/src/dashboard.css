@@ -1,0 +1,330 @@
+.cl {
+  color-scheme: light;
+  --paper: white;
+  --tint: #e1f6ec;
+  --ink: #142e28;
+}
+.cl.night {
+  color-scheme: dark;
+  --paper: #142620;
+  --ink: #effbf6;
+  --green: #85e6bd;
+  --muted: #bad2c7;
+  --line: #345147;
+  --tint: #183e32;
+  background: #091914;
+  color: var(--ink);
+}
+.cl.night
+  :is(
+    header,
+    dialog,
+    .sheet,
+    select,
+    input,
+    textarea,
+    .metrics > div,
+    .period
+  ) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.cl.night button:not(.primary) {
+  color: #cdf7e6;
+}
+.cl.night textarea::placeholder {
+  color: #adc7bc;
+}
+.cl.night em {
+  color: #96f3c7;
+  background: #265642;
+}
+.cl .actions,
+.cl .tools,
+.cl .period,
+.cl .offer,
+.cl .workload summary,
+.cl .workload summary > div:last-child,
+.cl .legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.cl .tools,
+.cl .offer,
+.cl .workload summary {
+  justify-content: space-between;
+}
+.cl .actions {
+  gap: 20px;
+}
+.cl textarea {
+  field-sizing: content;
+  max-height: 330px;
+}
+.cl .reportPage {
+  max-width: 1150px;
+  padding-top: 20px;
+}
+.cl .tools {
+  margin: 20px 0;
+}
+.cl .period {
+  padding: 4px;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 12px;
+}
+.cl .period button {
+  padding: 0 16px;
+  min-height: 34px;
+  border-radius: 8px;
+}
+.cl .period button[aria-pressed='true'] {
+  color: var(--green);
+  background: var(--tint);
+}
+.cl .metrics,
+.cl .insight {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.cl .metrics > div {
+  background: var(--paper);
+  padding: 18px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.cl .metrics strong,
+.cl .insight strong {
+  font-size: clamp(24px, 2.6vw, 36px);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  display: block;
+}
+.cl .metrics > div:last-child strong {
+  color: var(--green);
+}
+.cl .insight {
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  background: linear-gradient(120deg, #062e29, #095442);
+  color: white;
+  margin: 16px 0;
+  border-radius: 20px;
+  padding: 30px 34px;
+}
+.cl .insight > div,
+.cl .metrics > div {
+  min-width: 0;
+}
+.cl .insight strong {
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.3;
+  color: #acffd8;
+}
+.cl .insight small,
+.cl .insight span {
+  color: #d4efe5;
+  font-size: 15px;
+}
+.cl .insight label {
+  font-size: 16px;
+}
+.cl .insight select {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  background: #0c483c;
+  border: 1px solid #649384;
+  color: white;
+  padding: 6px 10px;
+}
+.cl .segments,
+.cl .tracks i,
+.cl .tracks > div > div {
+  height: 10px;
+  border-radius: 7px;
+  background: #ffffff24;
+  display: flex;
+  overflow: hidden;
+}
+.cl .segments {
+  margin: 20px 0 12px;
+  height: 14px;
+}
+.cl .tracks {
+  margin-top: 18px;
+  font-size: 13px;
+}
+.cl .tracks > div {
+  margin-top: 12px;
+}
+.cl .tracks > div > div {
+  margin-top: 6px;
+}
+.cl .tracks i {
+  background: #d8eae4;
+}
+.cl .tracks > div + div i {
+  background: #75dbb5;
+}
+.cl .legend {
+  font-size: 14px;
+  gap: 8px;
+  line-height: 1.85;
+}
+.cl .legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.cl .legend b {
+  margin-left: auto;
+}
+.cl .offer {
+  background: var(--tint);
+  padding: 22px 26px;
+  border-radius: 16px;
+}
+.cl .offer > div {
+  flex: 1 1 360px;
+}
+.cl .offer p,
+.cl .workload p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.cl .sectionTitle {
+  margin-top: 30px;
+  font-size: 25px;
+}
+.cl .workload {
+  padding: 24px 28px;
+  overflow-wrap: anywhere;
+}
+.cl .workload summary {
+  cursor: pointer;
+  list-style: none;
+}
+.cl .workload summary > div:last-child {
+  color: var(--green);
+  gap: 6px;
+}
+.cl .workload[open] summary svg {
+  transform: rotate(180deg);
+}
+.cl .workload .option {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+}
+.cl .workload .option + p {
+  margin-top: 14px;
+}
+.cl dialog {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.cl dialog label,
+.cl dialog .primary {
+  margin-top: 12px;
+}
+.cl .saved {
+  background: var(--tint);
+  padding: 8px 16px;
+  border-radius: 14px;
+  margin-top: 12px;
+}
+.cl .saved a {
+  text-decoration: underline;
+}
+.cl .saved button {
+  float: none;
+}
+@media (max-width: 740px) {
+  .cl .actions {
+    gap: 12px;
+  }
+  .cl nav .actions {
+    gap: 8px;
+  }
+  .cl .metrics,
+  .cl .insight {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cl .metrics > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
+  .cl .metrics strong {
+    font-size: 22px;
+  }
+  .cl .insight,
+  .cl .offer,
+  .cl .workload {
+    padding: 18px;
+  }
+  .cl .insight > div + div {
+    border-top: 1px solid #ffffff40;
+    padding-top: 16px;
+  }
+  .cl .workload .option {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .cl .workload .option small:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .cl .tools .primary {
+    padding: 10px;
+  }
+  .cl .tools .actions {
+    gap: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .cl nav .actions button:last-child {
+    font-size: 0;
+    gap: 0;
+  }
+  .cl .tools .actions button {
+    font-size: 13px;
+  }
+}
+@media print {
+  .cl header,
+  .cl main > button,
+  .cl .tools,
+  .cl .offer,
+  .cl dialog {
+    display: none;
+  }
+  .cl,
+  .cl.night {
+    background: white;
+    color: #102b26;
+    --paper: white;
+    --muted: #29443b;
+    --ink: #102b26;
+    --green: #005437;
+    color-scheme: light;
+  }
+  .cl .insight {
+    print-color-adjust: exact;
+  }
+  .cl .sheet,
+  .cl .insight {
+    break-inside: avoid;
+  }
+}
+.cl dialog form button { float: none; }

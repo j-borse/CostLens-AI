@@ -166,3 +166,49 @@ with a rolling 24-hour application budget limit of $5.
 
 Manual entry remains available when AI extraction fails
 or the AI usage budget is exhausted.
+
+## Optimization Dashboard
+
+- Monthly and annual cost comparison
+- Workload-level savings breakdown
+- Model switching, caching, batching and routing analysis
+- Light and dark themes
+- Printable cost reports
+- Multiple workload support
+
+## Shareable Reports
+
+Users can generate unique report links containing estimated
+costs, savings, workload volumes and model recommendations.
+
+Public reports exclude workload names, email addresses,
+company names and other contact information.
+
+Anyone with the generated URL can access the report.
+
+## Email Delivery
+
+CostLens AI integrates with Resend for transactional email
+delivery. Emails include an HTML savings summary and a
+link to the generated report.
+
+Manual report sharing remains available when email
+delivery is unavailable.
+
+## Storage
+
+- SQLite for local development
+- PostgreSQL support for production deployment
+- Separate storage for reports and contact information
+
+## Additional Environment Variables
+
+| Variable | Purpose |
+|----------|---------|
+| DATABASE_URL | PostgreSQL connection string |
+| RESEND_API_KEY | Transactional email authentication |
+| REPORT_FROM | Sender email address |
+| PUBLIC_API_URL | Public backend URL |
+| FRONTEND_URL | Frontend origin |
+
+Never commit real API keys or database credentials.

@@ -11,6 +11,8 @@ import {
   FileText,
   Check,
   ChartNoAxesColumnIncreasing,
+  Moon,
+  Sun,
 } from 'lucide-react'
 import {
   getCatalog,
@@ -22,15 +24,11 @@ import {
 } from './costlensApi'
 import type { Raw, Model, Report, Field, Review } from './costlensApi'
 import './costlens.css'
+import Results from './Results'
+import './dashboard.css'
 
 const sample =
   'Our support team uses OpenAI GPT-6.2 Sol to classify 100,000 tickets per month. Each request averages 2,000 input and 500 output tokens. A repeated prefix accounts for 60% of the input. We can batch 20% of requests. Balanced quality is fine.'
-const usd = (v: string) =>
-  Number(v).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 2,
-  })
 const numeric = Object.keys(numbers) as (keyof typeof numbers)[]
 const blank = (): Review => ({ workload: {}, issues: [], missing_fields: [] })
 function payload({ workload: w }: Review): Raw {
@@ -156,109 +154,6 @@ function Editor({
     )
   }
 }
-function Results({ report: r }: { report: Report }) {
-  return (
-    <>
-      <div className="summary">
-        <div>
-          <small>Estimated monthly savings</small>
-          <strong>{usd(r.total_monthly_savings)}</strong>
-          <span>
-            {r.savings_percentage}% reduction · {usd(r.total_annual_savings)}{' '}
-            per year
-          </span>
-        </div>
-        <div>
-          {[
-            ['Current', r.total_baseline_monthly_cost],
-            ['Optimized', r.total_optimized_monthly_cost],
-          ].map(([name, cost]) => (
-            <div className="bar" key={name}>
-              <span>
-                {name} <b>{usd(cost)}</b>
-              </span>
-              <div>
-                <i
-                  style={{
-                    width:
-                      Math.min(
-                        100,
-                        (100 * Number(cost)) /
-                          (Number(r.total_baseline_monthly_cost) || 1),
-                      ) + '%',
-                  }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      {r.workloads.map((row, i) => {
-        const p = row.recommended_option
-        return (
-          <section className="sheet result" key={i}>
-            <h2>{row.workload_name}</h2>
-            <p>
-              {row.current_model_name} · {usd(row.baseline_monthly_cost)}/mo
-            </p>
-            <h3>Options by monthly cost</h3>
-            {row.top_options.map((o, index) => (
-              <div className="option" key={index}>
-                <div>
-                  <b>
-                    {o.routing_details ? row.current_model_name + ' + ' : ''}
-                    {o.model_name}
-                  </b>
-                  <small>
-                    {o.provider} ·{' '}
-                    {o.routing_details
-                      ? 'Route ' +
-                        Number(o.routing_details.routing_percentage).toFixed(
-                          1,
-                        ) +
-                        '%'
-                      : o.strategy === 'keep_current'
-                        ? 'Keep current'
-                        : 'Switch model'}
-                  </small>
-                </div>
-                <div>
-                  {index === 0 && <em>Recommended</em>}{' '}
-                  <b>{usd(o.monthly_cost)}</b>
-                </div>
-              </div>
-            ))}
-            <p>{p.reason}</p>
-            <h3>Estimated savings per month</h3>
-            <div className="breakdown">
-              {[
-                ['Switch', p.model_switch_savings],
-                ['Routing', p.routing_savings],
-                ['Cache', p.cache_savings],
-                ['Batch', p.batch_savings],
-              ].map(([name, n]) => (
-                <div key={name}>
-                  {name}
-                  <b>{usd(n)}</b>
-                </div>
-              ))}
-            </div>
-            <p>
-              Hypothetical Meterline discount of{' '}
-              {row.meterline.discount_percentage}% alone would cost{' '}
-              {usd(row.meterline.monthly_cost)}/mo. Excluded from savings.
-            </p>
-          </section>
-        )
-      })}
-      <p>
-        Estimates assume a 70% cache hit rate where eligible and 30% routing for
-        applicable scenarios. Test output quality before switching. Monthly
-        figures are rounded for display.
-      </p>
-    </>
-  )
-}
 export default function CostLens() {
   const [page, show] = useState<'start' | 'edit' | 'report'>('start')
   const [text, write] = useState('')
@@ -267,6 +162,9 @@ export default function CostLens() {
   const [busy, wait] = useState(false)
   const [notice, tell] = useState('')
   const [result, report] = useState<Report>()
+  const [dark, theme] = useState(
+    () => localStorage.getItem('cl-theme') === 'dark',
+  )
   const help = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     document.title = 'CostLens AI | AI cost calculator'
@@ -280,7 +178,7 @@ export default function CostLens() {
         try {
           const data = await extract(text.trim())
           save(data.workloads.length ? data.workloads : [blank()])
-          tell(data.message)
+          tell(data.ready_for_calculation ? '' : data.message)
         } catch {
           save([blank()])
           tell('AI extraction is unavailable. Enter your workload manually.')
@@ -314,7 +212,7 @@ export default function CostLens() {
     }
   }
   return (
-    <div className="cl">
+    <div className={dark ? 'cl night' : 'cl'}>
       <header>
         <nav>
           <div className="logo">
@@ -323,10 +221,22 @@ export default function CostLens() {
             </span>
             CostLens <b>AI</b>
           </div>
-          <button onClick={() => help.current?.showModal()}>
-            <CircleHelp size={17} />
-            How it works
-          </button>
+          <div className="actions">
+            <button
+              aria-label="Toggle dark theme"
+              aria-pressed={dark}
+              onClick={() => {
+                theme(!dark)
+                localStorage.setItem('cl-theme', dark ? 'light' : 'dark')
+              }}
+            >
+              {dark ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
+            <button onClick={() => help.current?.showModal()}>
+              <CircleHelp size={17} />
+              How it works
+            </button>
+          </div>
         </nav>
       </header>
       <dialog ref={help}>
@@ -349,7 +259,7 @@ export default function CostLens() {
           </li>
         </ol>
       </dialog>
-      <main>
+      <main className={page === 'report' ? 'reportPage' : ''}>
         {page === 'start' ? (
           <>
             <div className="hero">
@@ -505,7 +415,9 @@ export default function CostLens() {
                 </fieldset>
               </form>
             ) : (
-              result && <Results report={result} />
+              result && (
+                <Results report={result} workloads={rows.map(payload)} />
+              )
             )}
           </>
         )}

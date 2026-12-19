@@ -34,9 +34,15 @@ export type Review = {
   issues: { field: string; message: string }[]
   missing_fields: string[]
 }
-type Intake = { workloads: Review[]; message: string }
+type Intake = {
+  ready_for_calculation: boolean
+  workloads: Review[]
+  message: string
+}
 type Plan = {
   strategy: string
+  monthly_savings: string
+  annual_savings: string
   model_name: string
   provider: string
   monthly_cost: string
@@ -58,7 +64,13 @@ export type Report = {
     current_model_name: string
     baseline_monthly_cost: string
     recommended_option: Plan
-    top_options: Plan[]
+    comparison: {
+      name: string
+      tier: number
+      provider: string
+      cost: string
+      current: boolean
+    }[]
     meterline: { monthly_cost: string; discount_percentage: string }
   }[]
 }
@@ -76,6 +88,12 @@ async function request<T>(path: string, data?: unknown): Promise<T> {
         }
       : {}),
   })
+  if (response.status === 429)
+    throw Error(
+      'Request limit reached. Try again in ' +
+        (response.headers.get('Retry-After') || 60) +
+        ' seconds.',
+    )
   if (!response.ok) {
     const detail = (await response.json().catch(() => ({}))).detail
     if (Array.isArray(detail))
@@ -97,4 +115,11 @@ export async function getCatalog() {
 export const extract = (description: string) =>
   request<Intake>('intake', { description })
 export const optimize = (workloads: Raw[]) =>
-  request<Report>('optimize', { workloads })
+  request<Report>('compare', { workloads })
+export type Saved = {
+  url: string
+  email_status:
+    'disabled' | 'accepted' | 'unconfirmed' | 'rejected' | 'not_requested'
+}
+export const publish = (workloads: Raw[], lead?: Record<string, string>) =>
+  request<Saved>('reports', { workloads, publish: true, lead })

@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 DB_PATH = Path(__file__).resolve().parents[2] / "runtime" / "rate_limits.sqlite3"
-LIMITS = {"/api/intake": 5, "/api/optimize": 30, "/api/calculate": 60}
+LIMITS = {"/api/intake": 5, "/api/optimize": 30, "/api/calculate": 60, "/api/compare": 30, "/api/reports": 3}
 WINDOW = 60
 
 

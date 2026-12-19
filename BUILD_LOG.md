@@ -116,3 +116,33 @@ environment.
 **Tomorrow:** Improve the dashboard and user experience,
 implement persistent reports, email capture, shareable
 report links, and savings-based calls to action.
+
+## Day 4 — 2026-12-19
+**Hours worked:** 3.5 hours
+
+**Shipped today:** Implemented an improved cost comparison
+dashboard with monthly and annual views, savings breakdown
+charts, light and dark themes, and workload-level comparisons.
+Added persistent report storage, shareable report URLs,
+dynamic social preview images, lead capture, and transactional
+email delivery through Resend. Added an HTML email template
+with an inline savings summary for mobile users.
+
+**Learned:** Localhost URLs are device-specific, which affects
+report accessibility through email. Learned how to separate
+public report data from private contact information and
+conditionally load database drivers.
+
+**Stuck on:** Windows Application Control blocked the
+PostgreSQL driver's native binary, preventing test collection.
+Resolved this by loading the PostgreSQL driver only when
+a PostgreSQL connection is configured and retaining SQLite
+for local development.
+
+**Testing:** All 130 backend automated tests passed.
+Verified report creation, anonymous report access,
+preview image generation, lead storage and email delivery.
+
+**Tomorrow:** Configure production database storage,
+deploy the application, verify public report accessibility,
+review model pricing and complete integration testing.

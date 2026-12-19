@@ -162,3 +162,59 @@ deployment with persistent storage.
 
 Distributed deployment requires shared atomic storage
 and appropriate trusted proxy configuration.
+
+## Report Generation and Delivery
+
+The reporting layer uses the existing deterministic
+optimization engine to calculate costs before saving
+a report.
+
+### Report Workflow
+
+1. The frontend submits confirmed workloads.
+2. The backend validates workload information.
+3. The optimization engine recalculates costs.
+4. A unique report token is generated.
+5. An anonymized report snapshot is stored.
+6. Optional contact information is stored separately.
+7. The report URL is returned to the frontend.
+8. Resend handles optional email delivery.
+
+### Storage Design
+
+The application uses two database tables.
+
+| Table | Responsibility |
+|-------|----------------|
+| costlens_reports | Report snapshots and access tokens |
+| costlens_leads | Contact details and user intent |
+
+SQLite supports local development. PostgreSQL is selected
+when a database connection URL is configured.
+
+The PostgreSQL driver is loaded conditionally to avoid
+unnecessary native dependency failures during local use.
+
+### Reporting Endpoints
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| POST | /api/compare | Compare optimization strategies |
+| POST | /api/reports | Create a report |
+| GET | /r/{token} | Retrieve a public report |
+| GET | /r/{token}/card.png | Generate a social preview |
+
+### Security and Privacy
+
+- Random report access tokens
+- Server-side cost recalculation
+- Separate contact information storage
+- Rate limiting on report creation
+- Environment-based credential management
+- Public reports exclude personal contact information
+
+### Current Limitations
+
+Report links require a publicly accessible backend for
+cross-device access. Production PostgreSQL connectivity
+and public deployment require separate verification.
