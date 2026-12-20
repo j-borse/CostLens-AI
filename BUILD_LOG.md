@@ -146,3 +146,48 @@ preview image generation, lead storage and email delivery.
 **Tomorrow:** Configure production database storage,
 deploy the application, verify public report accessibility,
 review model pricing and complete integration testing.
+
+## Day 5 – Production Deployment and Database Integration
+
+**Date:** 20 December 2026
+**Hours worked:** 3 hours
+
+### What I shipped
+- Deployed the FastAPI backend on Render.
+- Deployed the React and TypeScript frontend on Vercel.
+- Integrated Neon PostgreSQL for persistent report storage,
+  lead capture, AI budget tracking and rate limiting.
+- Implemented draft recovery using sessionStorage.
+- Configured production environment variables and CORS.
+- Verified Gemini workload extraction and email delivery.
+- Tested single and multiple workload optimization.
+- Verified mobile responsiveness, theme switching,
+  monthly/annual comparisons and PDF export.
+
+### Testing
+- Backend: 136 tests passed, 4 PostgreSQL integration
+  tests skipped locally.
+- Frontend: ESLint and production build passed.
+- Verified live API connectivity and cloud report storage.
+
+### What I learned
+- Managing environment variables across deployment platforms.
+- Configuring CORS between separately hosted applications.
+- Using persistent cloud storage for application state.
+- Debugging production API and email delivery issues.
+
+### Challenges
+- Resolved CORS errors between Vercel and Render.
+- Investigated Gemini extraction failures.
+- Resolved an email delivery issue during testing.
+
+### Live deployment
+- Frontend: https://cost-lens-ai.vercel.app/
+- Backend: https://costlens-ai-backend.onrender.com/
+- API documentation: https://costlens-ai-backend.onrender.com/docs
+
+### Tomorrow
+- Complete assignment documentation.
+- Review remaining submission requirements.
+- Conduct final performance and accessibility checks.
+- Prepare the final submission.
