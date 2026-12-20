@@ -22,31 +22,37 @@ def origin(name, default):
 
 
 def report_origin():
-    return origin("PUBLIC_API_URL", "http://127.0.0.1:8000")
+    return origin("PUBLIC_API_URL", os.getenv("RENDER_EXTERNAL_URL") or "http://127.0.0.1:8000")
 
 
 class MissingReportTable(RuntimeError):
     """A PostgreSQL read occurred before the first report was saved."""
 
 
+def database_url():
+    url = os.getenv("DATABASE_URL", "").strip()
+    if not url and (os.getenv("RENDER") == "true" or
+                    urlsplit(report_origin()).hostname not in {"localhost", "127.0.0.1"}):
+        raise RuntimeError("Configure PostgreSQL for deployment")
+    return url
+
+
 @contextmanager
 def db_session():
-    url = os.getenv("DATABASE_URL", "").strip()
+    url = database_url()
     if url:
         try:
             import psycopg
         except (ImportError, OSError) as exc:
             raise RuntimeError("PostgreSQL driver unavailable") from exc
         try:
-            with psycopg.connect(url, connect_timeout=6) as conn:
+            with psycopg.connect(url, connect_timeout=6, prepare_threshold=None) as conn:
                 yield conn, "%s"
         except psycopg.errors.UndefinedTable as exc:
             raise MissingReportTable("Report table unavailable") from exc
         except psycopg.Error as exc:
             raise RuntimeError("PostgreSQL storage unavailable") from exc
     else:
-        if urlsplit(report_origin()).hostname not in {"localhost", "127.0.0.1"}:
-            raise RuntimeError("Configure PostgreSQL for deployment")
         LOCAL_DB.parent.mkdir(exist_ok=True, parents=True)
         with closing(sqlite3.connect(LOCAL_DB, timeout=4)) as conn, conn:
             yield conn, "?"

@@ -85,7 +85,7 @@ def intake_workload(
             "Please enter your workload manually."
         )
 
-    except (sqlite3.Error, OSError):
+    except (sqlite3.Error, OSError, RuntimeError):
 
         logger.error("AI budget storage unavailable.")
 
