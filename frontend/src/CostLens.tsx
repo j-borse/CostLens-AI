@@ -154,21 +154,76 @@ function Editor({
     )
   }
 }
+const draftKey = 'costlens:workload-draft:v1'
+function readDraft(): { text: string; rows: Review[] } {
+  try {
+    const data = JSON.parse(sessionStorage.getItem(draftKey) || 'null')
+    if (
+      typeof data?.text === 'string' &&
+      Array.isArray(data.rows) &&
+      data.rows.every(
+        (row: Review) =>
+          row?.workload &&
+          Array.isArray(row.issues) &&
+          Array.isArray(row.missing_fields) &&
+          (!row.workload.inferred_fields ||
+            Array.isArray(row.workload.inferred_fields)),
+      )
+    ) {
+      return data
+    }
+  } catch {
+    // A blocked or unreadable draft must not prevent manual entry.
+  }
+  return { text: '', rows: [] }
+}
+
 export default function CostLens() {
   const [page, show] = useState<'start' | 'edit' | 'report'>('start')
-  const [text, write] = useState('')
-  const [rows, save] = useState<Review[]>([])
+  const [draft] = useState(readDraft)
+  const [text, write] = useState(draft.text)
+  const [rows, save] = useState<Review[]>(draft.rows)
   const [models, catalog] = useState<Model[]>([])
   const [busy, wait] = useState(false)
   const [notice, tell] = useState('')
   const [result, report] = useState<Report>()
-  const [dark, theme] = useState(
-    () => localStorage.getItem('cl-theme') === 'dark',
-  )
+  const [dark, theme] = useState(() => {
+    try {
+      return localStorage.getItem('cl-theme') === 'dark'
+    } catch {
+      return false
+    }
+  })
   const help = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     document.title = 'CostLens AI | AI cost calculator'
   }, [])
+  useEffect(() => {
+    try {
+      if (text || rows.length)
+        sessionStorage.setItem(draftKey, JSON.stringify({ text, rows }))
+      else sessionStorage.removeItem(draftKey)
+    } catch {
+      // Keep editing available without browser storage.
+    }
+  }, [text, rows])
+
+  async function resumeDraft() {
+    wait(true)
+    tell('')
+    try {
+      if (!models.length) catalog(await getCatalog())
+      show('edit')
+      window.scrollTo(0, 0)
+    } catch {
+      tell(
+        'Cannot load the model catalog. Your draft is still here. Try again.',
+      )
+    } finally {
+      wait(false)
+    }
+  }
+
   async function review(ai: boolean) {
     wait(true)
     tell('')
@@ -227,7 +282,11 @@ export default function CostLens() {
               aria-pressed={dark}
               onClick={() => {
                 theme(!dark)
-                localStorage.setItem('cl-theme', dark ? 'light' : 'dark')
+                try {
+                  localStorage.setItem('cl-theme', dark ? 'light' : 'dark')
+                } catch {
+                  /* Session only. */
+                }
               }}
             >
               {dark ? <Sun size={19} /> : <Moon size={19} />}
@@ -330,16 +389,36 @@ export default function CostLens() {
                 <p>Enter at least 10 characters.</p>
               )}
             </section>
-            {rows.length > 0 && (
-              <button
-                disabled={busy}
-                onClick={() => {
-                  show('edit')
-                  tell('')
-                }}
-              >
-                Resume previous entries <ArrowRight size={16} />
-              </button>
+            {(text || rows.length > 0) && (
+              <div>
+                {rows.length > 0 && (
+                  <button type="button" disabled={busy} onClick={resumeDraft}>
+                    Resume previous entries <ArrowRight size={16} />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    if (
+                      !window.confirm(
+                        'Clear the description and all workload entries in this tab?',
+                      )
+                    )
+                      return
+                    write('')
+                    save([])
+                    report(undefined)
+                    tell('')
+                  }}
+                >
+                  Clear draft
+                </button>
+                <p>
+                  Drafts use this tab’s session storage when available. Clear
+                  your draft on shared devices.
+                </p>
+              </div>
             )}
           </>
         ) : (
