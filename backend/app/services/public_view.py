@@ -36,11 +36,20 @@ def page(data, url, home):
         options = "".join(
             f'<li>{escape(m["name"])} · Tier {m["tier"]} · {money(m["cost"])}/mo</li>'
             for m in line["models"])
+        extra = line.get("commitment")  # Older saved reports omit this scenario.
+        scenario = ""
+        if extra:
+            scenario = (
+                f'<p>Hypothetical Meterline discount after optimization '
+                f'({escape(str(extra["discount_percentage"]))}% if all spend qualifies) '
+                f'would save an extra {money(extra["monthly_savings"])}/mo, '
+                f'bringing cost to {money(extra["monthly_cost"])}/mo. Excluded from totals.</p>'
+            )
         sections.append(f"""<article><h2>Workload {i} · {escape(line['task'])}</h2>
         <p>{line['volume']:,} requests/month · {line['input']:,} input and {line['output']:,} output tokens per request</p>
         <p>{escape(line['current'])} ({money(line['before'])}/mo) → {escape(line['choice'])} ({money(line['after'])}/mo)</p>
         <strong>{money(line['saving'])} estimated monthly savings</strong>
-        <p>{escape(line['reason'])}</p><h3>Single-model options</h3><ol>{options}</ol></article>""")
+        <p>{escape(line['reason'])}</p><h3>Single-model options</h3><ol>{options}</ol>{scenario}</article>""")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow"><title>{title}</title>

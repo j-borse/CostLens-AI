@@ -96,14 +96,10 @@
       "verified": false,
       "source": "https://deepinfra.com/deepseek-ai/DeepSeek-V3.2"
     },
-    "together-qwen4-max": {
-      "verified": false,
-      "source": "https://www.together.ai/pricing"
-    },
-    "together-qwen3.7-plus": {
-      "verified": false,
-      "source": "https://www.together.ai/pricing"
-    },
+    "together-kimi-k3.1-pro": {"verified": false, "source": "https://www.together.ai/models/kimi-k3-1-pro"},
+    "together-deepseek-v4.1-flash-1214": {"verified": false, "source": "https://www.together.ai/models/deepseek-v4-1-flash-1214"},
+    "deepinfra-deepseek-v4-pro-0813": {"verified": false, "source": "https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro-0813"},
+    "deepinfra-qwen3.5-9b": {"verified": false, "source": "https://deepinfra.com/Qwen/Qwen3.5-9B"},
     "together-qwen3.5-9b": {
       "verified": false,
       "source": "https://www.together.ai/pricing"

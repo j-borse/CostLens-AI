@@ -72,6 +72,13 @@ export type Report = {
       current: boolean
     }[]
     meterline: { monthly_cost: string; discount_percentage: string }
+    meterline_after_optimization?: {
+      discount_percentage: string
+      monthly_cost: string
+      monthly_savings: string
+      annual_cost: string
+      annual_savings: string
+    }
   }[]
 }
 const root = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000')

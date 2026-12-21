@@ -72,7 +72,8 @@ def snapshot(body, data):
                           input=w.input_tokens, output=w.output_tokens,
                           current=row["current_model_name"], before=row["baseline_monthly_cost"],
                           choice=choice, after=best["monthly_cost"], saving=best["monthly_savings"],
-                          reason=best["reason"], models=row["comparison"]))
+                          reason=best["reason"], models=row["comparison"],
+                          commitment=row["meterline_after_optimization"]))
     return dict(date=datetime.now(timezone.utc).date().isoformat(), lines=lines,
                 monthly=data["total_monthly_savings"], annual=data["total_annual_savings"],
                 pct=data["savings_percentage"], before=data["total_baseline_monthly_cost"],

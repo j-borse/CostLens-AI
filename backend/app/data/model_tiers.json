@@ -28,8 +28,10 @@
     "deepseek-v4.1-flash": [2, 2, 2, 2, 2, 2],
     "deepinfra-deepseek-v3.2": [2, 2, 2, 2, 2, 2],
 
-    "together-qwen4-max": [3, 2, 2, 3, 2, 3],
-    "together-qwen3.7-plus": [2, 2, 2, 2, 2, 2],
+    "together-kimi-k3.1-pro": [3, 2, 2, 3, 2, 3],
+    "together-deepseek-v4.1-flash-1214": [2, 2, 2, 2, 2, 2],
+    "deepinfra-deepseek-v4-pro-0813": [2, 2, 2, 3, 2, 3],
+    "deepinfra-qwen3.5-9b": [1, 1, 1, 1, 1, 0],
     "together-qwen3.5-9b": [1, 1, 1, 1, 1, 0]
   }
 }

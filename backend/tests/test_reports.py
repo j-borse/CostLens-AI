@@ -89,3 +89,43 @@ def test_transactional_mail(monkeypatch):
     data = client.post("/api/reports",json=dict(payload, lead=lead)).json()
     assert data["email_status"] == "accepted"
     assert sent[0]["to"] == [lead["email"]] and data["url"] in sent[0]["text"]
+
+
+def test_commitment_after_optimization():
+    result = client.post("/api/compare", json={"workloads": [work]}).json()
+    row = result["workloads"][0]
+    extra = row["meterline_after_optimization"]
+    assert extra["hypothetical"] is True
+    assert Decimal(extra["monthly_cost"]) == Decimal("28.1376")
+    assert Decimal(extra["monthly_savings"]) == Decimal("7.0344")
+    assert Decimal(extra["annual_savings"]) == Decimal("84.41")
+    assert Decimal(extra["annual_cost"]) == Decimal("337.65")
+    assert Decimal(row["meterline"]["monthly_cost"]) == 720
+    assert Decimal(result["total_monthly_savings"]) == Decimal("864.828")
+
+
+def test_commitment_public_report_and_old_snapshot():
+    from app.services.public_view import page
+    url = client.post("/api/reports", json=payload).json()["url"]
+    path = urlsplit(url).path
+    assert "$28.14/mo" in client.get(path).text
+    old = store.read(path.split("/")[-1])
+    old["lines"][0].pop("commitment")
+    assert "Hypothetical Meterline" not in page(old, url, "/")
+
+
+def test_provider_coverage_and_price_integrity():
+    from app.services.model_catalog import get_all_models
+    from app.services.discount_catalog import load_discounts
+    from app.engine.quality import load_quality_data
+    models = get_all_models()
+    ids = {m.id for m in models}
+    assert ids == set(load_discounts().models) == set(load_quality_data()["tiers"])
+    for provider in ("OpenAI", "Anthropic", "Google", "Mistral", "Together AI", "DeepInfra"):
+        assert {"flagship", "mid", "small"} <= {m.category for m in models if m.provider == provider}
+    assert len([m for m in models if m.provider == "DeepSeek"]) == 2
+    for model in models:
+        item = dict(work, provider=model.provider, model_id=model.id)
+        result = client.post("/api/compare", json={"workloads": [item]}).json()
+        expected = 200 * model.input_price + 50 * model.output_price
+        assert Decimal(result["total_baseline_monthly_cost"]) == expected

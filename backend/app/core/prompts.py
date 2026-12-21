@@ -26,6 +26,9 @@ Rules:
 
 2. Use only model IDs from the supplied model catalog.
 
+If multiple providers host the same model and the user does not
+   specify which one, leave provider and model_id null for review.
+
 3. Never invent model names, pricing, token counts,
    request volumes, or discount percentages.
 

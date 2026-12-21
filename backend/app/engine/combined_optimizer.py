@@ -103,15 +103,14 @@ def build_option(
 
 def calculate_meterline(
     baseline_cost: Decimal,
+    *,
+    after_optimization: bool = False,
 ) -> MeterlineScenario:
 
     discount_percentage = get_meterline_discount()
 
-    monthly_savings = money(
-        baseline_cost
-        * discount_percentage
-        / Decimal("100")
-    )
+    # Preserve sub-cent values until annualization and display.
+    monthly_savings = baseline_cost * discount_percentage / Decimal("100")
 
     monthly_cost = (
         baseline_cost - monthly_savings
@@ -125,6 +124,9 @@ def calculate_meterline(
         monthly_savings=monthly_savings,
         annual_savings=money(monthly_savings * 12),
         note=(
+            "Assumes the entire optimized bill qualifies for an additional "
+            "commitment discount. Excluded from headline savings."
+            if after_optimization else
             "Illustrative committed-spend discount. "
             "Meterline is hypothetical and is not "
             "combined with provider discounts."
@@ -263,6 +265,9 @@ def optimize_workload(
         model_options=model_options,
         top_options=options[:3],
         meterline=meterline,
+        meterline_after_optimization=calculate_meterline(
+            best_option.monthly_cost, after_optimization=True,
+        ),
     )
 
 

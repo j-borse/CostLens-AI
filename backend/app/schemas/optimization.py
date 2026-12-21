@@ -69,6 +69,7 @@ class WorkloadOptimizationResult(BaseModel):
     top_options: list[OptimizationOption]
 
     meterline: MeterlineScenario
+    meterline_after_optimization: MeterlineScenario
 
 
 class OptimizationResult(BaseModel):

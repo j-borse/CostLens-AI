@@ -236,6 +236,7 @@ export default function Results({
       {r.workloads.map((w, i) => {
         const plan = w.recommended_option
         const traffic = plan.routing_details
+        const extra = w.meterline_after_optimization
         return (
           <details open key={i} className="sheet workload">
             <summary>
@@ -301,6 +302,16 @@ export default function Results({
               {money(Number(w.meterline.monthly_cost) * scale)}/{unit}. Excluded
               from totals.
             </p>
+            {extra && (
+              <p>
+                <b>Meterline after optimization (hypothetical)</b>{' '}
+                If all optimized spend qualifies for another{' '}
+                {extra.discount_percentage}% off, save an extra{' '}
+                <b>{money(Number(annual ? extra.annual_savings : extra.monthly_savings))}/{unit}</b>
+                {' '}and pay {money(Number(annual ? extra.annual_cost : extra.monthly_cost))}/{unit}.
+                Excluded from totals. Confirm eligibility before committing.
+              </p>
+            )}
           </details>
         )
       })}
