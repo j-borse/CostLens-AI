@@ -243,7 +243,7 @@ export default function CostLens() {
       window.scrollTo(0, 0)
     } catch {
       tell(
-        'Cannot load the model catalog. Check that FastAPI is running and retry.',
+        'Could not load models. Your draft is still here. Check your connection and try again.',
       )
     } finally {
       wait(false)
@@ -389,6 +389,9 @@ export default function CostLens() {
                 <p>Enter at least 10 characters.</p>
               )}
             </section>
+            {busy && !models.length && (
+              <p role="status">Loading models… The server may take a minute to start.</p>
+            )}
             {(text || rows.length > 0) && (
               <div>
                 {rows.length > 0 && (

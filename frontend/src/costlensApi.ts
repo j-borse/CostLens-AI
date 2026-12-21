@@ -79,7 +79,7 @@ const root = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000')
   .replace(/\/api$/, '')
 async function request<T>(path: string, data?: unknown): Promise<T> {
   const response = await fetch(root + '/api/' + path, {
-    signal: AbortSignal.timeout(45000),
+    signal: AbortSignal.timeout(path === 'models' ? 90000 : 45000),
     ...(data
       ? {
           method: 'POST',
@@ -88,6 +88,8 @@ async function request<T>(path: string, data?: unknown): Promise<T> {
         }
       : {}),
   })
+  if (path === 'models' && [502, 503, 504].includes(response.status))
+    throw new CatalogUnavailable()
   if (response.status === 429)
     throw Error(
       'Request limit reached. Try again in ' +
@@ -107,6 +109,22 @@ async function request<T>(path: string, data?: unknown): Promise<T> {
   return response.json()
 }
 export async function getCatalog() {
+  // Only retry the read-only catalog request. Never replay submissions.
+  try {
+    return await loadCatalog()
+  } catch (error) {
+    if (
+      !(error instanceof TypeError) &&
+      !(error instanceof DOMException && error.name === 'TimeoutError') &&
+      !(error instanceof CatalogUnavailable)
+    )
+      throw error
+    await new Promise((resolve) => setTimeout(resolve, 3000))
+    return loadCatalog()
+  }
+}
+class CatalogUnavailable extends Error {}
+async function loadCatalog() {
   const data = await request<Model[] | { models: Model[] }>('models')
   const list = Array.isArray(data) ? data : data.models
   if (!list?.length) throw Error('No models')
