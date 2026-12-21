@@ -43,7 +43,7 @@ npm run build
 npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173) and [local Swagger](http://127.0.0.1:8000/docs). Manual comparison works without API credentials. A sleeping hosted backend can take longer than the client’s 45-second timeout. If the catalog fails to load, wait for [health](https://costlens-ai-backend.onrender.com/api/health) and retry.
+Open [localhost:5173](http://localhost:5173) and [local Swagger](http://127.0.0.1:8000/docs). Manual comparison works without API credentials. The hosted backend may need a minute to start. The model catalog gets up to 90 seconds per attempt and one automatic retry for temporary failures. If the catalog fails to load, wait for [health](https://costlens-ai-backend.onrender.com/api/health) and retry.
 
 ## Configuration
 
@@ -79,4 +79,8 @@ Keep local secrets in backend/.env. Only the public API origin belongs in fronte
 
 [Architecture](ARCHITECTURE.md) · [Pricing](PRICING_SOURCES.md) · [Quality tiers](MODEL_TIERS.md) · [Prompts](PROMPTS.md) · [Build log](BUILD_LOG.md) · [Retrospective](RETRO.md)
 
-[Go-to-market](GTM.md) · [Unit economics](UNIT_ECONOMICS.md) · [Landing copy](LANDING_COPY.md) · [Metrics](METRICS.md) · [Draft launch post](LAUNCH_POST.md)
+[Customer outreach status](CUSTOMER_CONVERSATIONS.md) · [Go-to-market](GTM.md) · [Unit economics](UNIT_ECONOMICS.md) · [Landing copy](LANDING_COPY.md) · [Metrics](METRICS.md) · [Draft launch post](LAUNCH_POST.md)
+
+## Optional commitment estimate
+
+Expand a workload to see the original list-price commitment and an alternative in which the entire optimized bill qualifies for 20% off. In the example, that would save another $7.03 per month and leave $28.14 to pay. The main estimate excludes both scenarios. The catalog contains 20 provider-specific offers. If a draft contains a retired listing, select its current provider and model again before comparing.

@@ -6,6 +6,10 @@ From backend with the virtual environment active, run `python -m pytest -q`. Use
 
 The standard local run passed 136 tests and skipped four PostgreSQL tests. A separate run of revision 098ab9b against a disposable local PostgreSQL instance passed 140 tests with two warnings. Use a direct COSTLENS_TEST_DATABASE_URL to a disposable database only. The fixture creates and drops schemas. See [database instructions](backend/POSTGRES.md).
 
+## Verification on 21 December 2026
+
+At revision `7885469`, all 140 backend cases passed with two warnings against disposable PostgreSQL. Both GitHub Actions jobs passed. The live manual comparison returned HTTP 200 for the catalog and comparison, with $864.83 monthly savings and $10,377.94 annual savings. A separate browser check used the deployed bundle with a simulated 502 followed by a successful catalog response. The review form opened after two requests. This retry check ran separately from pytest.
+
 ## Browser checks
 
 On 2026-12-20 a Chromium session loaded the live Vercel site, selected manual input, fetched models and submitted the README example to Render. Both requests returned 200. Monthly savings displayed $864.83. Annual and monthly controls were exercised and the results view fit a 390 px viewport. This path uses no Gemini or email request.
@@ -212,3 +216,9 @@ There are 138 test functions and 140 cases. The threshold test runs separately f
 - `test_agentic_workload_not_routed` — agentic workload not routed.
 - `test_single_request_not_routed` — single request not routed.
 - `test_routing_annual_savings` — routing annual savings.
+
+## Additional cases in tests/test_reports.py
+
+- `test_commitment_after_optimization` checks monthly and annual amounts and excludes the conditional discount from headline savings.
+- `test_commitment_public_report_and_old_snapshot` checks new and legacy share pages.
+- `test_provider_coverage_and_price_integrity` checks catalog consistency, six complete provider selections and every baseline against the rate data.

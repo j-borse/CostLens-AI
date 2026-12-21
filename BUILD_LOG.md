@@ -157,3 +157,14 @@ review model pricing and complete integration testing.
 **Stuck on:** The comparison preflight returned 400 until I configured FRONTEND_URL on Render. An intake request fell back to manual entry before a later request succeeded. I also tested the saved-link fallback after email rejection.
 
 **Tomorrow:** Review the submission against the brief, finish documentation, check mobile Lighthouse scores and prepare the demo.
+
+## Day 6 — 2026-12-21
+**Hours worked:** 5
+
+**Shipped today:** Published the technical documentation, go-to-market plan, unit economics, screenshots, demo video and mobile Lighthouse report. Updated the model catalog request to wait up to 90 seconds per attempt and retry once on transient failures. Added a loading message and deployed the fix. Frontend lint and build passed. The local backend run passed 136 tests and skipped four PostgreSQL tests. A separate run with disposable PostgreSQL passed all 140.
+
+**Learned:** The catalog returned a 502 and later took about 41 seconds to respond, close to the previous 45-second timeout. I limited automatic retries to the read-only catalog request because replaying a submission could create duplicate reports or send another email.
+
+**Stuck on:** I contacted roughly 8–10 people on LinkedIn. The only respondent said they did not use a paid LLM. I have no qualifying customer interviews yet.
+
+**Tomorrow:** Follow up with potential interviewees and ask for introductions to engineers who manage paid LLM usage. Check which savings estimates they would trust enough to test.

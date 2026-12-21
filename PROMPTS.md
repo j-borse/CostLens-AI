@@ -17,6 +17,9 @@ Rules:
 
 2. Use only model IDs from the supplied model catalog.
 
+If multiple providers host the same model and the user does not
+   specify which one, leave provider and model_id null for review.
+
 3. Never invent model names, pricing, token counts,
    request volumes, or discount percentages.
 
@@ -69,7 +72,7 @@ Supported quality requirements:
 - cheapest_that_works
 
 Supported model catalog:
-[{"id": "openai-gpt-6.3-astra", "name": "GPT-6.3 Astra", "provider": "OpenAI"}, {"id": "openai-gpt-6.2-sol", "name": "GPT-6.2 Sol", "provider": "OpenAI"}, {"id": "openai-gpt-6-luna", "name": "GPT-6 Luna", "provider": "OpenAI"}, {"id": "anthropic-claude-fable-5.2", "name": "Claude Fable 5.2", "provider": "Anthropic"}, {"id": "anthropic-claude-sonnet-5.5", "name": "Claude Sonnet 5.5", "provider": "Anthropic"}, {"id": "anthropic-claude-haiku-5.5", "name": "Claude Haiku 5.5", "provider": "Anthropic"}, {"id": "google-gemini-4-carbon", "name": "Gemini 4 Carbon", "provider": "Google"}, {"id": "google-gemini-4-neon", "name": "Gemini 4 Neon", "provider": "Google"}, {"id": "google-gemini-3.5-flash-lite", "name": "Gemini 3.5 Flash-Lite", "provider": "Google"}, {"id": "mistral-large-4", "name": "Mistral Large 4", "provider": "Mistral"}, {"id": "mistral-small-4", "name": "Mistral Small 4", "provider": "Mistral"}, {"id": "mistral-ministral-3-3b", "name": "Ministral 3 3B", "provider": "Mistral"}, {"id": "deepseek-v4-pro", "name": "DeepSeek V4 Pro", "provider": "DeepSeek"}, {"id": "deepseek-v4.1-flash", "name": "DeepSeek V4.1 Flash", "provider": "DeepSeek"}, {"id": "together-qwen4-max", "name": "Qwen4 Max", "provider": "Together AI"}, {"id": "together-qwen3.7-plus", "name": "Qwen3.7 Plus", "provider": "Together AI"}, {"id": "together-qwen3.5-9b", "name": "Qwen3.5 9B", "provider": "Together AI"}, {"id": "deepinfra-deepseek-v3.2", "name": "DeepSeek V3.2", "provider": "DeepInfra"}]
+[{"id": "openai-gpt-6.3-astra", "name": "GPT-6.3 Astra", "provider": "OpenAI"}, {"id": "openai-gpt-6.2-sol", "name": "GPT-6.2 Sol", "provider": "OpenAI"}, {"id": "openai-gpt-6-luna", "name": "GPT-6 Luna", "provider": "OpenAI"}, {"id": "anthropic-claude-fable-5.2", "name": "Claude Fable 5.2", "provider": "Anthropic"}, {"id": "anthropic-claude-sonnet-5.5", "name": "Claude Sonnet 5.5", "provider": "Anthropic"}, {"id": "anthropic-claude-haiku-5.5", "name": "Claude Haiku 5.5", "provider": "Anthropic"}, {"id": "google-gemini-4-carbon", "name": "Gemini 4 Carbon", "provider": "Google"}, {"id": "google-gemini-4-neon", "name": "Gemini 4 Neon", "provider": "Google"}, {"id": "google-gemini-3.5-flash-lite", "name": "Gemini 3.5 Flash-Lite", "provider": "Google"}, {"id": "mistral-large-4", "name": "Mistral Large 4", "provider": "Mistral"}, {"id": "mistral-small-4", "name": "Mistral Small 4", "provider": "Mistral"}, {"id": "mistral-ministral-3-3b", "name": "Ministral 3 3B", "provider": "Mistral"}, {"id": "deepseek-v4-pro", "name": "DeepSeek V4 Pro", "provider": "DeepSeek"}, {"id": "deepseek-v4.1-flash", "name": "DeepSeek V4.1 Flash", "provider": "DeepSeek"}, {"id": "together-kimi-k3.1-pro", "name": "Kimi K3.1 Pro", "provider": "Together AI"}, {"id": "together-deepseek-v4.1-flash-1214", "name": "DeepSeek V4.1 Flash 1214 (Together)", "provider": "Together AI"}, {"id": "together-qwen3.5-9b", "name": "Qwen3.5 9B", "provider": "Together AI"}, {"id": "deepinfra-deepseek-v3.2", "name": "DeepSeek V3.2", "provider": "DeepInfra"}, {"id": "deepinfra-deepseek-v4-pro-0813", "name": "DeepSeek V4 Pro 0813 (DeepInfra)", "provider": "DeepInfra"}, {"id": "deepinfra-qwen3.5-9b", "name": "Qwen3.5 9B (DeepInfra)", "provider": "DeepInfra"}]
 ```
 
 ## Example user message

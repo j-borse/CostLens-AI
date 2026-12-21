@@ -1,12 +1,12 @@
 # CostLens AI - Pricing Sources
 
-Last verified: 2026-12-17
+Catalog snapshot: 2026-12-21
 Currency: USD
 Billing unit: 1,000,000 tokens
 
 ## Catalog Overview
 
-- Total model entries: 18
+- Total model entries: 20
 - Total billing providers: 7
 - Pricing type: Standard paid text inference
 
@@ -181,38 +181,21 @@ Conditions:
 
 | Model | Input | Output | Cache read | Batch discount |
 |---|---:|---:|---:|---:|
-| Qwen4 Max | $1.50 | $4.50 | $0.075 | Not applied |
-| Qwen3.7 Plus | $0.32 | $1.28 | Unconfirmed | Not applied |
+| Kimi K3.1 Pro | $2.00 | $10.00 | $0.20 | Not applied |
+| DeepSeek V4.1 Flash 1214 (Together) | $0.24 | $0.96 | $0.0048 | Not applied |
 | Qwen3.5 9B | $0.17 | $0.25 | Unconfirmed | Not applied |
 
-Official sources:
-
-- https://www.together.ai/pricing
-- https://www.together.ai/blog/qwen4-max
-- https://www.together.ai/models/qwen37-plus
-- https://www.together.ai/models/qwen3-5-9b
-- https://docs.together.ai/docs/inference/batch/overview
-
-Checked: 2026-12-17
-
-Conditions:
-
-- Published Qwen4 Max list pricing is used instead
-  of promotional or inconsistent model-page rates.
-- Cache savings require confirmed cache eligibility.
-- Batch processing does not automatically guarantee
-  a discount.
-- The current documented discounted batch model list
-  does not include these three Qwen models.
-- No batch savings are applied to these models.
-- Unverified cache prices are not estimated.
-
+Checked 2026-12-21 against [Together serverless pricing](https://www.together.ai/pricing). The [Qwen3.7 Plus page](https://www.together.ai/models/qwen37-plus) marks that offering unavailable on serverless. Qwen4 Max also lacked a current listing in the checked serverless table. This snapshot uses listed offerings only. The calculator omits cache and batch savings here until eligibility rules are confirmed.
 
 ## 7. DeepInfra
 
 | Model | Input | Output | Cache read |
 |---|---:|---:|---:|
+| DeepSeek V4 Pro 0813 (DeepInfra) | $1.30 | $2.60 | $0.10 |
 | DeepSeek V3.2 | $0.26 | $0.38 | $0.13 |
+| Qwen3.5 9B (DeepInfra) | $0.10 | $0.15 | Unconfirmed |
+
+Checked standard rates on 2026-12-21 against [DeepInfra pricing](https://deepinfra.com/pricing). The Flex example below covers V3.2 only.
 
 ### Flex pricing
 
@@ -292,22 +275,7 @@ the cost before and after applying that optimization.
 
 ## Catalog Limitations
 
-The current catalog contains 18 model entries across
-seven billing providers.
-
-Five providers have three catalog entries each.
-DeepSeek's direct API currently lists two distinct
-models, while an additional DeepSeek model is hosted
-by DeepInfra.
-
-This covers three distinct DeepSeek-developed models
-but does not claim that DeepSeek directly provides
-three current API models.
-
-The distinction between model developer and billing
-provider is preserved.
-
-Retired aliases are not counted as separate models.
+The catalog contains 20 billable offerings across seven providers. Six have flagship, mid and small options in this selection. DeepSeek direct has only Pro and Flash on the [official API price list](https://api-docs.deepseek.com/quick_start/pricing/). Older aliases would duplicate current endpoints. DeepInfra bills V3.2 separately. Provider categories describe the selection in this calculator. Several hosts serve the same underlying weights.
 
 Where cache eligibility, discount rates or service
 conditions cannot be verified, the relevant savings
@@ -319,25 +287,31 @@ This file documents the pricing research. Discount
 algorithms must be implemented and tested separately
 before their savings estimates are exposed to users.
 
+## Verification scope
+
+The 2026-12-21 review covers standard text input and output rates for all 20 offerings. The original sections retain their dates for discount conditions. An omitted discount means the calculator uses list prices for that lever. Provider promotions, cache eligibility and negotiated terms require separate confirmation.
+
 ## Engine rate index
 
-The rates below reproduce the repository snapshot and its original check date. Use the provider sections above for context thresholds and exclusions. Only the selected cache policy is listed here.
+Amounts are USD per million text tokens. Dates in this index apply to base prices only.
 
-- GPT-6.3 Astra (OpenAI): input $8.00 / output $40.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17. Cache read $0.40, write $10.00 per 1M tokens. Batch 50% off.
-- GPT-6.2 Sol (OpenAI): input $2.00 / output $10.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17. Cache read $0.10, write $2.50 per 1M tokens. Batch 50% off.
-- GPT-6 Luna (OpenAI): input $0.10 / output $0.50 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17. Cache read $0.01, write $0.125 per 1M tokens. Batch 50% off.
-- Claude Fable 5.2 (Anthropic): input $8.00 / output $40.00 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-17. Cache read $0.20, write $10.00 per 1M tokens. Batch 50% off.
-- Claude Sonnet 5.5 (Anthropic): input $2.00 / output $10.00 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-17. Cache read $0.10, write $2.50 per 1M tokens. Batch 50% off.
-- Claude Haiku 5.5 (Anthropic): input $0.10 / output $0.50 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-17. Cache read $0.01, write $0.125 per 1M tokens. Batch 50% off.
-- Gemini 4 Carbon (Google): input $4.00 / output $20.00 per 1M tokens — https://aistudio.google.com/docs/pricing — checked 2026-12-17. Cache read $0.20, write $4.00 per 1M tokens. Batch 50% off.
-- Gemini 4 Neon (Google): input $3.00 / output $15.00 per 1M tokens — https://aistudio.google.com/docs/pricing — checked 2026-12-17. Cache read $0.15, write $3.00 per 1M tokens. Batch 50% off.
-- Gemini 3.5 Flash-Lite (Google): input $0.30 / output $2.50 per 1M tokens — https://aistudio.google.com/docs/pricing — checked 2026-12-17. Batch 50% off.
-- Mistral Large 4 (Mistral): input $0.70 / output $2.10 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-17. Cache read $0.07, write $0.70 per 1M tokens. Batch 50% off.
-- Mistral Small 4 (Mistral): input $0.15 / output $0.60 per 1M tokens — https://docs.mistral.ai/resources/faq — checked 2026-12-17. Batch 50% off.
-- Ministral 3 3B (Mistral): input $0.10 / output $0.10 per 1M tokens — https://docs.mistral.ai/resources/faq — checked 2026-12-17. Batch 50% off.
-- DeepSeek V4 Pro (DeepSeek): input $1.32 / output $3.96 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-17. Cache read $0.044, write $1.32 per 1M tokens.
-- DeepSeek V4.1 Flash (DeepSeek): input $0.30 / output $1.20 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-17. Cache read $0.006, write $0.30 per 1M tokens.
-- Qwen4 Max (Together AI): input $1.50 / output $4.50 per 1M tokens — https://www.together.ai/blog/qwen4-max — checked 2026-12-17.
-- Qwen3.7 Plus (Together AI): input $0.32 / output $1.28 per 1M tokens — https://www.together.ai/models/qwen37-plus — checked 2026-12-17.
-- Qwen3.5 9B (Together AI): input $0.17 / output $0.25 per 1M tokens — https://www.together.ai/pricing — checked 2026-12-17.
-- DeepSeek V3.2 (DeepInfra): input $0.26 / output $0.38 per 1M tokens — https://deepinfra.com/deepseek-ai/DeepSeek-V3.2 — checked 2026-12-17.
+- GPT-6.3 Astra (OpenAI): input $8.00 / output $40.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-21. Cache read $0.40, write or miss $10.00. Batch 50% off.
+- GPT-6.2 Sol (OpenAI): input $2.00 / output $10.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-21. Cache read $0.10, write or miss $2.50. Batch 50% off.
+- GPT-6 Luna (OpenAI): input $0.10 / output $0.50 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-21. Cache read $0.01, write or miss $0.125. Batch 50% off.
+- Claude Fable 5.2 (Anthropic): input $8.00 / output $40.00 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-21. Cache read $0.20, write or miss $10.00. Batch 50% off.
+- Claude Sonnet 5.5 (Anthropic): input $2.00 / output $10.00 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-21. Cache read $0.10, write or miss $2.50. Batch 50% off.
+- Claude Haiku 5.5 (Anthropic): input $0.10 / output $0.50 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-21. Cache read $0.01, write or miss $0.125. Batch 50% off.
+- Gemini 4 Carbon (Google): input $4.00 / output $20.00 per 1M tokens — https://aistudio.google.com/docs/pricing — checked 2026-12-21. Cache read $0.20, write or miss $4.00. Batch 50% off.
+- Gemini 4 Neon (Google): input $3.00 / output $15.00 per 1M tokens — https://aistudio.google.com/docs/pricing — checked 2026-12-21. Cache read $0.15, write or miss $3.00. Batch 50% off.
+- Gemini 3.5 Flash-Lite (Google): input $0.30 / output $2.50 per 1M tokens — https://aistudio.google.com/docs/pricing — checked 2026-12-21. Batch 50% off.
+- Mistral Large 4 (Mistral): input $0.70 / output $2.10 per 1M tokens — https://docs.mistral.ai/models/mistral-large-4-0 — checked 2026-12-21. Cache read $0.07, write or miss $0.70. Batch 50% off.
+- Mistral Small 4 (Mistral): input $0.15 / output $0.60 per 1M tokens — https://docs.mistral.ai/models/mistral-small-4-0-26-03 — checked 2026-12-21. Batch 50% off.
+- Ministral 3 3B (Mistral): input $0.10 / output $0.10 per 1M tokens — https://docs.mistral.ai/models/ministral-3-3b-25-12 — checked 2026-12-21. Batch 50% off.
+- DeepSeek V4 Pro (DeepSeek): input $1.32 / output $3.96 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-21. Cache read $0.044, write or miss $1.32.
+- DeepSeek V4.1 Flash (DeepSeek): input $0.30 / output $1.20 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-21. Cache read $0.006, write or miss $0.30.
+- Kimi K3.1 Pro (Together AI): input $2.00 / output $10.00 per 1M tokens — https://www.together.ai/models/kimi-k3-1-pro — checked 2026-12-21.
+- DeepSeek V4.1 Flash 1214 (Together) (Together AI): input $0.24 / output $0.96 per 1M tokens — https://www.together.ai/models/deepseek-v4-1-flash-1214 — checked 2026-12-21.
+- Qwen3.5 9B (Together AI): input $0.17 / output $0.25 per 1M tokens — https://www.together.ai/models/qwen3-5-9b — checked 2026-12-21.
+- DeepSeek V3.2 (DeepInfra): input $0.26 / output $0.38 per 1M tokens — https://deepinfra.com/deepseek-ai/DeepSeek-V3.2 — checked 2026-12-21.
+- DeepSeek V4 Pro 0813 (DeepInfra) (DeepInfra): input $1.30 / output $2.60 per 1M tokens — https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro-0813 — checked 2026-12-21.
+- Qwen3.5 9B (DeepInfra) (DeepInfra): input $0.10 / output $0.15 per 1M tokens — https://deepinfra.com/Qwen/Qwen3.5-9B — checked 2026-12-21.
