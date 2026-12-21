@@ -318,3 +318,26 @@ Current prices may change after the verification date.
 This file documents the pricing research. Discount
 algorithms must be implemented and tested separately
 before their savings estimates are exposed to users.
+
+## Engine rate index
+
+The rates below reproduce the repository snapshot and its original check date. Use the provider sections above for context thresholds and exclusions. Only the selected cache policy is listed here.
+
+- GPT-6.3 Astra (OpenAI): input $8.00 / output $40.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17. Cache read $0.40, write $10.00 per 1M tokens. Batch 50% off.
+- GPT-6.2 Sol (OpenAI): input $2.00 / output $10.00 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17. Cache read $0.10, write $2.50 per 1M tokens. Batch 50% off.
+- GPT-6 Luna (OpenAI): input $0.10 / output $0.50 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17. Cache read $0.01, write $0.125 per 1M tokens. Batch 50% off.
+- Claude Fable 5.2 (Anthropic): input $8.00 / output $40.00 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-17. Cache read $0.20, write $10.00 per 1M tokens. Batch 50% off.
+- Claude Sonnet 5.5 (Anthropic): input $2.00 / output $10.00 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-17. Cache read $0.10, write $2.50 per 1M tokens. Batch 50% off.
+- Claude Haiku 5.5 (Anthropic): input $0.10 / output $0.50 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-17. Cache read $0.01, write $0.125 per 1M tokens. Batch 50% off.
+- Gemini 4 Carbon (Google): input $4.00 / output $20.00 per 1M tokens — https://aistudio.google.com/docs/pricing — checked 2026-12-17. Cache read $0.20, write $4.00 per 1M tokens. Batch 50% off.
+- Gemini 4 Neon (Google): input $3.00 / output $15.00 per 1M tokens — https://aistudio.google.com/docs/pricing — checked 2026-12-17. Cache read $0.15, write $3.00 per 1M tokens. Batch 50% off.
+- Gemini 3.5 Flash-Lite (Google): input $0.30 / output $2.50 per 1M tokens — https://aistudio.google.com/docs/pricing — checked 2026-12-17. Batch 50% off.
+- Mistral Large 4 (Mistral): input $0.70 / output $2.10 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-17. Cache read $0.07, write $0.70 per 1M tokens. Batch 50% off.
+- Mistral Small 4 (Mistral): input $0.15 / output $0.60 per 1M tokens — https://docs.mistral.ai/resources/faq — checked 2026-12-17. Batch 50% off.
+- Ministral 3 3B (Mistral): input $0.10 / output $0.10 per 1M tokens — https://docs.mistral.ai/resources/faq — checked 2026-12-17. Batch 50% off.
+- DeepSeek V4 Pro (DeepSeek): input $1.32 / output $3.96 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-17. Cache read $0.044, write $1.32 per 1M tokens.
+- DeepSeek V4.1 Flash (DeepSeek): input $0.30 / output $1.20 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-17. Cache read $0.006, write $0.30 per 1M tokens.
+- Qwen4 Max (Together AI): input $1.50 / output $4.50 per 1M tokens — https://www.together.ai/blog/qwen4-max — checked 2026-12-17.
+- Qwen3.7 Plus (Together AI): input $0.32 / output $1.28 per 1M tokens — https://www.together.ai/models/qwen37-plus — checked 2026-12-17.
+- Qwen3.5 9B (Together AI): input $0.17 / output $0.25 per 1M tokens — https://www.together.ai/pricing — checked 2026-12-17.
+- DeepSeek V3.2 (DeepInfra): input $0.26 / output $0.38 per 1M tokens — https://deepinfra.com/deepseek-ai/DeepSeek-V3.2 — checked 2026-12-17.

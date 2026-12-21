@@ -33,7 +33,7 @@ without disabling Windows security.
 workload schemas, build the model catalog, and implement
 the deterministic cost calculation engine.
 
-## Day 2 - 2026-12-17
+## Day 2 — 2026-12-17
 
 **Hours worked:** 5 hours
 
@@ -147,47 +147,13 @@ preview image generation, lead storage and email delivery.
 deploy the application, verify public report accessibility,
 review model pricing and complete integration testing.
 
-## Day 5 – Production Deployment and Database Integration
+## Day 5 — 2026-12-20
+**Hours worked:** 3
 
-**Date:** 20 December 2026
-**Hours worked:** 3 hours
+**Shipped today:** Deployed FastAPI to Render and the Vite frontend to Vercel. Moved report storage, lead capture, AI accounting and rate limits to Neon PostgreSQL. Added tab-scoped draft recovery. Ran 136 local tests with four database tests skipped. Checked the production catalog, report storage, Gemini intake and single and multiple comparisons.
 
-### What I shipped
-- Deployed the FastAPI backend on Render.
-- Deployed the React and TypeScript frontend on Vercel.
-- Integrated Neon PostgreSQL for persistent report storage,
-  lead capture, AI budget tracking and rate limiting.
-- Implemented draft recovery using sessionStorage.
-- Configured production environment variables and CORS.
-- Verified Gemini workload extraction and email delivery.
-- Tested single and multiple workload optimization.
-- Verified mobile responsiveness, theme switching,
-  monthly/annual comparisons and PDF export.
+**Learned:** Swagger can work while the deployed frontend fails. The production browser sends an origin that needs to match the API configuration.
 
-### Testing
-- Backend: 136 tests passed, 4 PostgreSQL integration
-  tests skipped locally.
-- Frontend: ESLint and production build passed.
-- Verified live API connectivity and cloud report storage.
+**Stuck on:** The comparison preflight returned 400 until I configured FRONTEND_URL on Render. An intake request fell back to manual entry before a later request succeeded. I also tested the saved-link fallback after email rejection.
 
-### What I learned
-- Managing environment variables across deployment platforms.
-- Configuring CORS between separately hosted applications.
-- Using persistent cloud storage for application state.
-- Debugging production API and email delivery issues.
-
-### Challenges
-- Resolved CORS errors between Vercel and Render.
-- Investigated Gemini extraction failures.
-- Resolved an email delivery issue during testing.
-
-### Live deployment
-- Frontend: https://cost-lens-ai.vercel.app/
-- Backend: https://costlens-ai-backend.onrender.com/
-- API documentation: https://costlens-ai-backend.onrender.com/docs
-
-### Tomorrow
-- Complete assignment documentation.
-- Review remaining submission requirements.
-- Conduct final performance and accessibility checks.
-- Prepare the final submission.
+**Tomorrow:** Review the submission against the brief, finish documentation, check mobile Lighthouse scores and prepare the demo.

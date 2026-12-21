@@ -1,197 +1,214 @@
-# CostLens AI - Testing Documentation
+# Verification guide
 
-## Backend Automated Tests
+## Running the suite
 
-| File | Test | Purpose |
-|---|---|---|
-| backend/tests/test_health.py | test_health_check | Verify API health |
-| backend/tests/test_health.py | test_root_endpoint | Verify application response |
-| backend/tests/test_health.py | test_invalid_endpoint | Verify HTTP 404 handling |
+From backend with the virtual environment active, run `python -m pytest -q`. Use `python -m pytest -v` for individual names or `python -m pytest tests/test_reports.py::test_public_png -q` for one test. Run `python -m pip check` separately. From the repository root run `npm --prefix frontend run lint` and `npm --prefix frontend run build`. The build runs the TypeScript check before Vite.
 
-## Running Backend Tests
+The standard local run passed 136 tests and skipped four PostgreSQL tests. A separate run of revision 098ab9b against a disposable local PostgreSQL instance passed 140 tests with two warnings. Use a direct COSTLENS_TEST_DATABASE_URL to a disposable database only. The fixture creates and drops schemas. See [database instructions](backend/POSTGRES.md).
 
-    cd backend
-    venv\Scripts\activate
-    python -m pytest -v
+## Browser checks
 
-## Initial Backend Test Result
+On 2026-12-20 a Chromium session loaded the live Vercel site, selected manual input, fetched models and submitted the README example to Render. Both requests returned 200. Monthly savings displayed $864.83. Annual and monthly controls were exercised and the results view fit a 390 px viewport. This path uses no Gemini or email request.
 
-- Total tests: 3
-- Passed: 3
-- Failed: 0
-- Warnings: 1
+The [mobile Lighthouse report](docs/lighthouse.html) covers the deployed homepage in one simulated run with Lighthouse 12.8.2. Performance 92, accessibility 100 and best practices 100 cleared the brief’s 85/90/90 thresholds. The runner warned about a slow CPU. Network latency, cold starts and later builds can change results. The audit used a proxy with certificate checks bypassed in the runner, so verify TLS separately. Repeat with Chrome DevTools Lighthouse in Mobile mode.
 
-The current warning concerns the deprecated httpx
-integration in Starlette TestClient. It does not
-prevent the tests from passing.
+## Regression checks before release
 
-## Frontend Quality Checks
+- Refresh a partially completed draft in the same tab, resume it, clear it and refresh again.
+- Add another workload with half the example volume. Check $1,350 baseline and $1,297.24 monthly savings. Remove it and recheck $900.
+- Verify the fallback when a key is absent. HTTP 200 alone does not prove that the returned workload is complete.
+- Publish only synthetic data. Check the public page and card in a private window and confirm the name and contact fields are absent. Verify the link after a restart.
+- Test transactional delivery only to a consenting address. Provider acceptance and inbox delivery are separate checks.
 
-    cd frontend
-    npm run lint
-    npx tsc -b
-    npm run build
+## Automated test inventory
 
-## Initial Frontend Results
+There are 138 test functions and 140 cases. The threshold test runs separately for intake, optimize and calculate. Each heading is relative to backend. Each entry names the test and the behavior it checks.
 
-- ESLint: Passed
-- TypeScript: Passed
-- Production build: Passed
+### tests/test_ai_budget.py
 
-## Planned Automated Tests
+- `test_initial_budget` — initial budget.
+- `test_budget_reservation` — budget reservation.
+- `test_unused_reservation_released` — unused reservation released.
+- `test_budget_limit_enforced` — budget limit enforced.
+- `test_failed_request_keeps_reservation` — failed request keeps reservation.
+- `test_budget_persists_after_restart` — budget persists after restart.
+- `test_rolling_daily_window` — rolling daily window.
+- `test_maximum_budget_cannot_exceed_five` — maximum budget cannot exceed five.
+- `test_reservation_cannot_be_settled_twice` — reservation cannot be settled twice.
+- `test_concurrent_requests_respect_limit` — concurrent requests respect limit.
 
-- Baseline monthly cost calculation
-- Model quality requirement validation
-- Model recommendation logic
-- Prompt caching calculation
-- Batch discount calculation
-- Routing savings calculation
-- Prevention of double-counted savings
-- Valid LLM output validation
-- Invalid LLM output validation
-- AI intake failure handling
+### tests/test_combined_optimizer.py
 
-## Day 2 - Backend Optimization Tests
+- `test_baseline_cost_preserved` — baseline cost preserved.
+- `test_best_option_has_lowest_cost` — best option has lowest cost.
+- `test_optimization_reduces_cost` — optimization reduces cost.
+- `test_returns_maximum_three_options` — returns maximum three options.
+- `test_combined_no_double_counting` — combined no double counting.
+- `test_savings_equal_cost_difference` — savings equal cost difference.
+- `test_annual_savings` — annual savings.
+- `test_multiple_workload_optimization` — multiple workload optimization.
+- `test_meterline_is_hypothetical` — meterline is hypothetical.
+- `test_meterline_not_double_counted` — meterline not double counted.
+- `test_model_switch_and_routing_not_combined` — model switch and routing not combined.
+- `test_best_option_never_worse_than_current` — best option never worse than current.
 
-Date: 2026-12-17
+### tests/test_cost_engine.py
 
-| Test Module | Passed |
-| --- | ---: |
-| test_health.py | 3 |
-| test_models.py | 5 |
-| test_cost_engine.py | 9 |
-| test_optimization_api.py | 5 |
-| test_quality.py | 7 |
-| test_recommendations.py | 5 |
-| test_discounts.py | 7 |
-| test_discount_engine.py | 11 |
-| test_routing.py | 9 |
-| test_combined_optimizer.py | 12 |
-| test_optimize_api.py | 10 |
-| Total | 83 |
+- `test_baseline_input_cost` — baseline input cost.
+- `test_baseline_output_cost` — baseline output cost.
+- `test_baseline_monthly_cost` — baseline monthly cost.
+- `test_baseline_annual_cost` — baseline annual cost.
+- `test_multiple_workloads` — multiple workloads.
+- `test_invalid_model` — invalid model.
+- `test_provider_mismatch` — provider mismatch.
+- `test_invalid_request_count` — invalid request count.
+- `test_invalid_cache_percentage` — invalid cache percentage.
 
-### Test Execution
+### tests/test_discount_engine.py
 
-Command: python -m pytest -v
+- `test_discount_catalog_coverage` — discount catalog coverage.
+- `test_batch_savings` — batch savings.
+- `test_cache_savings` — cache savings.
+- `test_combined_savings` — combined savings.
+- `test_no_double_counting` — no double counting.
+- `test_batch_only` — batch only.
+- `test_prefix_below_cache_threshold` — prefix below cache threshold.
+- `test_cache_write_cost_can_remove_savings` — cache write cost can remove savings.
+- `test_invalid_cache_hit_rate` — invalid cache hit rate.
+- `test_no_eligible_discounts` — no eligible discounts.
+- `test_unsupported_discounts` — unsupported discounts.
 
-Result: 83 passed, 1 warning in 1.00s
+### tests/test_discounts.py
 
-Environment:
-- Windows
-- Python 3.14.6
-- pytest 9.2.0
+- `test_discount_catalog_loads` — discount catalog loads.
+- `test_unknown_model_has_no_discount` — unknown model has no discount.
+- `test_meterline_discount` — meterline discount.
+- `test_meterline_is_hypothetical` — meterline is hypothetical.
+- `test_invalid_batch_percentage` — invalid batch percentage.
+- `test_negative_cache_price` — negative cache price.
+- `test_cache_batch_stacking_disabled` — cache batch stacking disabled.
 
-### Important Test Coverage
+### tests/test_guard_store.py
 
-- Baseline monthly and annual cost accuracy.
-- Multiple workload calculations.
-- Invalid model and provider handling.
-- Quality requirement enforcement.
-- Caching and batch discount eligibility.
-- Cache and batch double-counting prevention.
-- Smart routing request distribution.
-- Combined optimization strategy selection.
-- Annual savings rounding.
-- Hypothetical Meterline discount isolation.
-- API request and response validation.
+- `test_no_render_sqlite_fallback` — no render sqlite fallback.
+- `test_unavailable_postgres` — unavailable postgres.
+- `test_no_outbound_request_if_storage_fails` — no outbound request if storage fails.
+- `test_render_link_origin` — render link origin.
+- `test_forwarded_client_only_when_configured` — forwarded client only when configured.
+- `test_local_unresolved_reservation_survives_expiry` — local unresolved reservation survives expiry.
+- `test_pg_atomic_budget` — PostgreSQL atomic budget.
+- `test_pg_daily_rollover` — PostgreSQL daily rollover.
+- `test_pg_rate_concurrency_and_expiry` — PostgreSQL rate concurrency and expiry.
+- `test_pg_report_roundtrip` — PostgreSQL report roundtrip.
 
-### Known Warning
+### tests/test_health.py
 
-Starlette emits a deprecation warning related to
-httpx usage in TestClient.
+- `test_health_check` — health check.
+- `test_root_endpoint` — root endpoint.
+- `test_invalid_endpoint` — invalid endpoint.
 
-This warning does not currently prevent test execution.
-Dependency compatibility will be reviewed before release.
+### tests/test_intake_api.py
 
-## Day 3 - AI Integration and Abuse Protection
+- `test_intake_success` — intake success.
+- `test_intake_inferred_fields` — intake inferred fields.
+- `test_intake_missing_fields` — intake missing fields.
+- `test_intake_budget_fallback` — intake budget fallback.
+- `test_intake_gemini_failure` — intake gemini failure.
+- `test_intake_empty_extraction` — intake empty extraction.
+- `test_intake_storage_failure` — intake storage failure.
+- `test_intake_short_description` — intake short description.
+- `test_intake_whitespace_description` — intake whitespace description.
+- `test_intake_description_too_long` — intake description too long.
 
-Date: 2026-12-18
+### tests/test_intake_validator.py
 
-| Test Module | Passed |
-| --- | ---: |
-| Existing Day 2 tests | 83 |
-| AI intake validation | 8 |
-| AI usage budget | 10 |
-| AI intake API | 10 |
-| Request rate limiting | 9 |
-| Total | 120 |
+- `test_valid_ai_output` — valid AI output.
+- `test_missing_workload_information` — missing workload information.
+- `test_negative_request_count` — negative request count.
+- `test_invalid_cache_percentage` — invalid cache percentage.
+- `test_unknown_ai_generated_model` — unknown AI generated model.
+- `test_provider_model_mismatch` — provider model mismatch.
+- `test_inferred_fields_are_preserved` — inferred fields are preserved.
+- `test_empty_ai_extraction` — empty AI extraction.
 
-### Automated Test Results
+### tests/test_models.py
 
-Command: python -m pytest -v
+- `test_list_models` — list models.
+- `test_list_providers` — list providers.
+- `test_filter_models_by_provider` — filter models by provider.
+- `test_get_model_details` — get model details.
+- `test_invalid_model` — invalid model.
 
-- Passed: 120
-- Failed: 0
-- Warnings: 0
-- Execution time: 4.88 seconds
+### tests/test_optimization_api.py
 
-### Dependency Verification
+- `test_calculate_cost_api` — calculate cost API.
+- `test_calculate_multiple_workloads` — calculate multiple workloads.
+- `test_calculate_unknown_model` — calculate unknown model.
+- `test_calculate_invalid_workload` — calculate invalid workload.
+- `test_calculate_empty_workloads` — calculate empty workloads.
 
-Command: python -m pip check
+### tests/test_optimize_api.py
 
-Result: No broken requirements found.
+- `test_optimize_api_success` — optimize API success.
+- `test_optimize_api_baseline_cost` — optimize API baseline cost.
+- `test_optimize_api_positive_savings` — optimize API positive savings.
+- `test_optimize_multiple_workloads` — optimize multiple workloads.
+- `test_optimize_top_three_options` — optimize top three options.
+- `test_optimize_meterline_is_hypothetical` — optimize meterline is hypothetical.
+- `test_optimize_unknown_model` — optimize unknown model.
+- `test_optimize_invalid_workload` — optimize invalid workload.
+- `test_optimize_empty_workloads` — optimize empty workloads.
+- `test_optimize_api_no_double_counting` — optimize API no double counting.
 
-### Manual Integration Testing
+### tests/test_quality.py
 
-- Live Gemini workload extraction.
-- AI-inferred field identification.
-- Editable workload review.
-- Single workload optimization.
-- Multiple workload optimization.
-- Workload addition and removal.
-- Combined savings calculation.
-- Frontend and backend integration.
+- `test_frontier_requirement` — frontier requirement.
+- `test_balanced_requirement` — balanced requirement.
+- `test_frontier_model_eligible` — frontier model eligible.
+- `test_small_model_rejected_for_frontier` — small model rejected for frontier.
+- `test_small_model_classification` — small model classification.
+- `test_unknown_model_has_no_quality_evidence` — unknown model has no quality evidence.
+- `test_all_models_have_quality_tiers` — all models have quality tiers.
 
-### Multiple Workload Test Case
+### tests/test_rate_limit.py
 
-Baseline monthly cost: $1,550.00
-Estimated optimized monthly cost: $72.15
-Estimated monthly savings: $1,477.85
-Estimated annual savings: $17,734.24
-Estimated reduction: 95.35%
+- `test_threshold` — threshold.
+- `test_independent_clients_and_endpoints` — independent clients and endpoints.
+- `test_rolling_window` — rolling window.
+- `test_concurrent_admission` — concurrent admission.
+- `test_actual_app_429_and_cors` — actual app 429 and cors.
+- `test_preflight_does_not_spend_quota` — preflight does not spend quota.
+- `test_storage_error_fails_closed` — storage error fails closed.
 
-These values represent a simulated workload using
-the current pricing catalog and optimization assumptions.
+### tests/test_recommendations.py
 
-## Day 4 — Reporting and Integration Tests
+- `test_returns_top_three_models` — returns top three models.
+- `test_options_sorted_by_cost` — options sorted by cost.
+- `test_respects_quality_requirement` — respects quality requirement.
+- `test_recommendation_has_positive_savings` — recommendation has positive savings.
+- `test_large_workload_not_automatically_recommended` — large workload not automatically recommended.
 
-### Automated Test Coverage
+### tests/test_reports.py
 
-Added 10 reporting tests covering:
+- `test_compare_has_model_tiers` — compare has model tiers.
+- `test_link_and_private_data` — link and private data.
+- `test_public_png` — public png.
+- `test_bad_token` — bad token.
+- `test_unique_links` — unique links.
+- `test_consent_required` — consent required.
+- `test_invalid_email` — invalid email.
+- `test_no_forged_total` — no forged total.
+- `test_report_limit` — report limit.
+- `test_transactional_mail` — transactional mail.
 
-- Model comparison and quality tiers
-- Report creation
-- Private contact data exclusion
-- Dynamic PNG preview generation
-- Invalid report tokens
-- Unique report links
-- Explicit publishing consent
-- Invalid email rejection
-- Client-supplied total rejection
-- Rate limiting and transactional email integration
+### tests/test_routing.py
 
-### Local Verification Results
-
-| Check | Result |
-|-------|--------|
-| Backend automated tests | 130 passed |
-| Python dependency check | Passed |
-| ESLint | Passed |
-| TypeScript compilation | Passed |
-| Frontend production build | Passed |
-
-### Manual Verification
-
-- Generated and retrieved shareable reports.
-- Opened reports in an incognito browser.
-- Verified dynamic 1200 x 630 preview generation.
-- Confirmed SQLite report and lead storage.
-- Verified email delivery through Resend.
-- Verified report fallback when email was disabled.
-
-### Remaining Verification
-
-- Production PostgreSQL connectivity
-- Public report access across devices
-- Mobile HTML email rendering
-- Production deployment smoke testing
+- `test_routing_recommendation_exists` — routing recommendation exists.
+- `test_routing_request_distribution` — routing request distribution.
+- `test_routing_positive_savings` — routing positive savings.
+- `test_routing_no_double_counting` — routing no double counting.
+- `test_routing_beats_current_model_discounts` — routing beats current model discounts.
+- `test_frontier_workload_not_routed` — frontier workload not routed.
+- `test_agentic_workload_not_routed` — agentic workload not routed.
+- `test_single_request_not_routed` — single request not routed.
+- `test_routing_annual_savings` — routing annual savings.

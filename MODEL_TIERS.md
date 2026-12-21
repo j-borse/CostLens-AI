@@ -14,6 +14,31 @@ These tiers are heuristic classifications informed
 by provider documentation. They are not measured
 accuracy scores or guarantees of equivalent quality.
 
+## Task matrix
+
+Read each row as a proposed minimum evaluation tier for the indicated task. The linked provider material describes the model family. All numeric assignments are engineering judgments. I apply a higher bar to code and multi-step tasks because a single invalid operation can break a workflow. Constrained labels are easier to check, hence several small models qualify for balanced extraction. Zero excludes that pairing for insufficient evidence. Revalidate with a task-specific replay set before rollout.
+
+| Model and source | Chat | Classification | Summary | Code | RAG | Agent |
+|---|---:|---:|---:|---:|---:|---:|
+| [GPT-6.3 Astra](https://developers.openai.com/api/docs/models) | 3 | 3 | 3 | 3 | 3 | 3 |
+| [GPT-6.2 Sol](https://developers.openai.com/api/docs/models) | 2 | 2 | 2 | 2 | 2 | 2 |
+| [GPT-6 Luna](https://developers.openai.com/api/docs/models) | 1 | 2 | 1 | 1 | 1 | 0 |
+| [Claude Fable 5.2](https://platform.claude.com/docs/en/models/overview) | 3 | 3 | 3 | 3 | 3 | 3 |
+| [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/overview) | 2 | 2 | 2 | 2 | 2 | 2 |
+| [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/overview) | 1 | 2 | 1 | 0 | 1 | 0 |
+| [Gemini 4 Carbon](https://aistudio.google.com/docs/pricing#gemini-4-carbon) | 3 | 3 | 3 | 3 | 3 | 3 |
+| [Gemini 4 Neon](https://aistudio.google.com/docs/pricing#gemini-4-neon) | 2 | 2 | 2 | 2 | 2 | 2 |
+| [Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/pricing) | 1 | 2 | 1 | 0 | 1 | 0 |
+| [Mistral Large 4](https://docs.mistral.ai/models) | 2 | 2 | 2 | 3 | 2 | 2 |
+| [Mistral Small 4](https://docs.mistral.ai/models) | 2 | 2 | 2 | 2 | 2 | 1 |
+| [Ministral 3 3B](https://docs.mistral.ai/models) | 1 | 1 | 1 | 0 | 0 | 0 |
+| [DeepSeek V4 Pro](https://api-docs.deepseek.com/news/260813/) | 2 | 2 | 2 | 3 | 2 | 3 |
+| [DeepSeek V4.1 Flash](https://api-docs.deepseek.com/news/261214/) | 2 | 2 | 2 | 2 | 2 | 2 |
+| [Qwen4 Max](https://www.together.ai/blog/qwen4-max) | 3 | 2 | 2 | 3 | 2 | 3 |
+| [Qwen3.7 Plus](https://www.together.ai/models/qwen37-plus) | 2 | 2 | 2 | 2 | 2 | 2 |
+| [Qwen3.5 9B](https://www.together.ai/models/qwen3-5-9b) | 1 | 1 | 1 | 1 | 1 | 0 |
+| [DeepSeek V3.2](https://deepinfra.com/deepseek-ai/DeepSeek-V3.2) | 2 | 2 | 2 | 2 | 2 | 2 |
+
 ## Model Evidence
 
 | Model | Evidence and classification rationale |
@@ -47,8 +72,8 @@ accuracy scores or guarantees of equivalent quality.
   https://platform.claude.com/docs/en/models/overview
 
 - Google:
-  https://aistudio.google.com/models/carbon
-  https://aistudio.google.com/models/neon
+  https://aistudio.google.com/docs/pricing#gemini-4-carbon
+  https://aistudio.google.com/docs/pricing#gemini-4-neon
   https://ai.google.dev/gemini-api/docs/pricing
 
 - Mistral:
@@ -61,7 +86,7 @@ accuracy scores or guarantees of equivalent quality.
   https://deepinfra.com/deepseek-ai/DeepSeek-V3.2
 
 - Together AI:
-  https://www.together.ai/models/qwen4-max
+  https://www.together.ai/blog/qwen4-max
   https://www.together.ai/models/qwen37-plus
   https://www.together.ai/models/qwen3-5-9b
 

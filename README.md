@@ -1,214 +1,82 @@
 # CostLens AI
 
-CostLens AI is a free LLM cost optimization tool designed
-to help developers and technical founders understand their
-AI API expenses and identify potential savings.
+CostLens AI helps engineering leads compare the cost of running the same AI workload on different models. Enter request volumes and token counts manually or review a draft extracted by Gemini, then compare model switches, caching, batching and routing before changing production traffic.
 
-## Problem Statement
+[Live calculator](https://cost-lens-ai.vercel.app/) · [42-second captioned demo](docs/demo.mp4) · [API explorer](https://costlens-ai-backend.onrender.com/docs) · [Test results](TESTS.md)
 
-Organizations often overspend on LLM APIs by using expensive
-models for simple tasks, overlooking pricing discounts,
-and lacking visibility into cost-quality trade-offs.
+The video is a walkthrough assembled from the deployed application’s screens. Download the MP4 if your viewer does not play it inline.
 
-## Our Approach
+## Try a support queue
 
-CostLens AI focuses on transparent cost calculations,
-evidence-based model recommendations, and practical
-optimization strategies.
+Choose **Enter manually**. Use OpenAI GPT-6.2 Sol, 100,000 monthly requests, 2,000 input and 500 output tokens per request. Select Classification / extraction, Balanced, 60% repeated prefix and 20% batch eligible. Confirm the comparison.
 
-## Project Objectives
+At the catalog rates, 200 million input tokens cost $400 and 50 million output tokens cost $500. The recommended plan estimates $35.172 per month. The $864.828 difference rounds to $864.83 on screen. Multiplying before rounding gives $10,377.94 in estimated annual savings. Test the suggested model on real tickets before switching. Quality tiers are estimates.
 
-- Analyze multiple LLM workloads.
-- Calculate current API expenditure.
-- Identify suitable lower-cost models.
-- Evaluate caching, batching, and routing opportunities.
-- Provide transparent and actionable recommendations.
+![Start with a description or enter the workload manually](docs/home.png)
 
-## Technology Stack
+![Review the model, task, token counts and discount eligibility](docs/review.png)
 
-### Frontend
-- React
-- TypeScript
-- Vite 7
-- Tailwind CSS
-- Axios
-- Recharts
-- Zod
+![Monthly comparison and savings by source](docs/monthly.png)
 
-### Backend
-- Python 3.14
-- FastAPI
-- Pydantic
-- Uvicorn
+[Alternative models](docs/options.png) · [Annual results](docs/annual.png) · [Mobile layout](docs/mobile.png)
 
-### Testing
-- Pytest
-- ESLint
-- TypeScript compiler
+## Quick start
 
-## Local Development
+Use Python 3.14 and Node 24 with npm. From a fresh checkout, open two terminals at the repository root. The following commands use Windows CMD.
 
-### Frontend
+```bat
+cd backend
+python -m venv venv
+call venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m uvicorn main:app --reload --port 8000 --no-proxy-headers
+```
 
-    cd frontend
-    npm ci
-    npm run dev
+On macOS or Linux, use `python3 -m venv venv` and `source venv/bin/activate` in place of the Windows environment commands.
 
-### Backend
+```sh
+cd frontend
+npm ci
+npm run lint
+npm run build
+npm run dev
+```
 
-    cd backend
-    py -3.14 -m venv venv
-    venv\Scripts\activate
-    python -m pip install -r requirements.txt
-    python -m uvicorn main:app --reload --port 8000
+Open [localhost:5173](http://localhost:5173) and [local Swagger](http://127.0.0.1:8000/docs). Manual comparison works without API credentials. A sleeping hosted backend can take longer than the client’s 45-second timeout. If the catalog fails to load, wait for [health](https://costlens-ai-backend.onrender.com/api/health) and retry.
 
-## Development URLs
+## Configuration
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:8000
-- API Documentation: http://localhost:8000/docs
+Keep local secrets in backend/.env. Only the public API origin belongs in frontend/.env. Never commit either file.
 
-## Project Status
+| Name | Where | Purpose |
+|---|---|---|
+| VITE_API_BASE_URL | Frontend | API origin, locally http://127.0.0.1:8000 |
+| FRONTEND_URL | Backend | Allowed browser origin, locally http://localhost:5173 |
+| PUBLIC_API_URL | Backend | Public report origin. Defaults to RENDER_EXTERNAL_URL on Render |
+| DATABASE_URL | Backend | PostgreSQL URI with TLS for deployment. Local development defaults to SQLite |
+| GEMINI_API_KEY | Backend | Dedicated key for optional text intake |
+| GEMINI_MODEL | Backend | gemini-3.5-flash-lite, the model with configured usage rates |
+| AI_DAILY_BUDGET_USD | Backend | Positive rolling 24-hour application budget up to 5.00 |
+| RESEND_API_KEY, REPORT_FROM | Backend | Optional delivery key and authorised sender. Use a verified domain for external recipients |
 
-Under active development.
+## Deployment
 
-## Cost Optimization Engine
+1. Create a Neon PostgreSQL database. On Render select the backend directory, build with `pip install -r requirements.txt` and start with `uvicorn main:app --host 0.0.0.0 --port $PORT --no-proxy-headers`. Set DATABASE_URL and the health path /api/health.
+2. Import frontend as a standalone Vite project on Vercel. Use `npm run build`, output dist and set VITE_API_BASE_URL to the Render HTTPS origin. Rebuild after changing a Vite variable.
+3. Set FRONTEND_URL to the production Vercel origin on Render and redeploy. Verify a manual comparison, then publish an anonymous test report. Check the database before adding AI or email keys. Review [deployment safeguards](backend/POSTGRES.md).
+4. Anyone with a report URL can read model names, volumes and estimated savings. Keep confidential data out of example inputs. The public view omits contact details and custom workload names. A saved link remains usable if email delivery fails.
 
-CostLens AI evaluates multiple AI workloads and calculates
-their estimated monthly and annual costs.
+## Decisions
 
-### Implemented Features
+1. **Optional AI intake.** A language model saves typing but can infer fields incorrectly. The review step costs a click and lets users correct inputs before any arithmetic.
+2. **Catalog snapshots.** Versioned prices make comparisons reproducible. They require manual maintenance when providers update their rates.
+3. **Separate cost scenarios.** Comparing a model switch against routing avoids counting the same request twice. The search therefore excludes some more complex combinations.
+4. **Stored report snapshots.** A shared estimate stays stable after price changes. Each new report needs storage and a retention policy.
+5. **Database-backed limits.** Transaction locks protect the shared budget during concurrent calls. They can serialize bursts, a trade-off for avoiding another service.
 
-- Catalog of 18 AI models.
-- Multi-provider pricing comparison.
-- Multi-workload cost calculation.
-- Task-specific quality filtering.
-- Model switching recommendations.
-- Prompt caching savings estimation.
-- Batch processing savings estimation.
-- Smart routing simulation.
-- Combined optimization strategy selection.
-- Prevention of overlapping discount calculations.
-- Top three optimization options per workload.
-- Hypothetical Meterline committed-spend scenario.
+## Further reading
 
-### API Endpoints
+[Architecture](ARCHITECTURE.md) · [Pricing](PRICING_SOURCES.md) · [Quality tiers](MODEL_TIERS.md) · [Prompts](PROMPTS.md) · [Build log](BUILD_LOG.md) · [Retrospective](RETRO.md)
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | /api/models | Retrieve available models |
-| GET | /api/models/{model_id} | Retrieve model details |
-| POST | /api/calculate | Calculate baseline costs |
-| POST | /api/optimize | Generate optimization recommendations |
-
-### Example Optimization
-
-Using the current catalog and a sample classification workload:
-
-- Baseline monthly cost: $900.00
-- Estimated optimized monthly cost: $35.17
-- Estimated monthly savings: $864.83
-- Estimated annual savings: $10,377.94
-- Estimated cost reduction: 96.09%
-
-These results are illustrative estimates based on catalog
-pricing, workload assumptions, and heuristic quality tiers.
-
-### Current Limitations
-
-- Model recommendations require real workload validation.
-- Smart routing uses an assumed 30% eligible request share.
-- Caching estimates assume a 70% cache-hit rate.
-- Provider pricing and discount conditions require ongoing review.
-- Some provider discounts are excluded due to insufficient evidence.
-- DeepSeek-developed models include a third-party hosted model.
-- Meterline is a hypothetical scenario, not a commercial offering.
-
-## AI-Powered Workload Intake
-
-CostLens AI supports natural-language workload descriptions
-using the Gemini API.
-
-Users can describe their AI usage, review extracted values,
-correct missing information, and generate cost optimization
-recommendations.
-
-### Features
-
-- Structured JSON extraction using Gemini.
-- Editable AI-inferred workload fields.
-- Model catalog validation.
-- Manual workload entry and fallback.
-- Multiple workload management.
-- Interactive cost comparison dashboard.
-- Individual and combined savings breakdowns.
-
-### AI Configuration
-
-Create a backend/.env file with the following variables:
-
-GEMINI_API_KEY=your_api_key
-GEMINI_MODEL=gemini-3.5-flash-lite
-AI_DAILY_BUDGET_USD=5.00
-
-Never commit API credentials to version control.
-
-### API Abuse Protection
-
-| Endpoint | Rate limit per IP |
-| --- | --- |
-| POST /api/intake | 5 requests/minute |
-| POST /api/optimize | 30 requests/minute |
-| POST /api/calculate | 60 requests/minute |
-
-AI usage is tracked using a persistent SQLite database
-with a rolling 24-hour application budget limit of $5.
-
-Manual entry remains available when AI extraction fails
-or the AI usage budget is exhausted.
-
-## Optimization Dashboard
-
-- Monthly and annual cost comparison
-- Workload-level savings breakdown
-- Model switching, caching, batching and routing analysis
-- Light and dark themes
-- Printable cost reports
-- Multiple workload support
-
-## Shareable Reports
-
-Users can generate unique report links containing estimated
-costs, savings, workload volumes and model recommendations.
-
-Public reports exclude workload names, email addresses,
-company names and other contact information.
-
-Anyone with the generated URL can access the report.
-
-## Email Delivery
-
-CostLens AI integrates with Resend for transactional email
-delivery. Emails include an HTML savings summary and a
-link to the generated report.
-
-Manual report sharing remains available when email
-delivery is unavailable.
-
-## Storage
-
-- SQLite for local development
-- PostgreSQL support for production deployment
-- Separate storage for reports and contact information
-
-## Additional Environment Variables
-
-| Variable | Purpose |
-|----------|---------|
-| DATABASE_URL | PostgreSQL connection string |
-| RESEND_API_KEY | Transactional email authentication |
-| REPORT_FROM | Sender email address |
-| PUBLIC_API_URL | Public backend URL |
-| FRONTEND_URL | Frontend origin |
-
-Never commit real API keys or database credentials.
+[Go-to-market](GTM.md) · [Unit economics](UNIT_ECONOMICS.md) · [Landing copy](LANDING_COPY.md) · [Metrics](METRICS.md) · [Draft launch post](LAUNCH_POST.md)
